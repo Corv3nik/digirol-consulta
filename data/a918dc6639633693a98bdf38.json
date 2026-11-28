@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "serverTime": 1795648706021,
+  "serverTime": 1795906555247,
   "saveName": "Prueba",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": null,
-  "day": 72,
+  "day": 73,
   "isDayTime": true,
   "prosperity": 42,
   "prosperityDigimons": [
@@ -408,10 +408,10 @@
     "nombre": "Tao3",
     "edad": "10",
     "emblema": "Armonía",
-    "digimon": "Bitmon",
+    "digimon": "Seadramon",
     "fase": "Campeón",
-    "tipo": "Vacuna",
-    "image": "https://digi-api.com/images/digimon/w/Bitmon.png",
+    "tipo": "Datos",
+    "image": "https://digi-api.com/images/digimon/w/Seadramon.png",
     "stats": {
       "salud": 131,
       "espiritu": 0,
@@ -436,7 +436,7 @@
       "stat": null,
       "penalty": 0
     },
-    "hearts": 3,
+    "hearts": 2,
     "maxHearts": 4,
     "muertes": 1,
     "bits": 2240,
@@ -844,21 +844,21 @@
     ],
     "cardMarket": {
       "active": true,
-      "day": 72,
+      "day": 73,
       "requests": [
         {
           "npc": "Patamon",
           "npcName": "Patamon",
           "icon": "🕊️",
-          "itemId": "carta_numemon",
-          "name": "Numemon",
-          "cardName": "Carta: Numemon",
-          "imagen": "https://digi-api.com/images/digimon/w/Numemon.png",
-          "rarezaKey": "common",
-          "rareza": "Común",
-          "rarezaColor": "#94a3b8",
-          "rarezaBorder": "#64748b",
-          "price": 100,
+          "itemId": "carta_shoutmon_b",
+          "name": "Shoutmon B",
+          "cardName": "Carta: Shoutmon B",
+          "imagen": "https://digi-api.com/images/digimon/w/Shoutmon_B.png",
+          "rarezaKey": "uncommon",
+          "rareza": "Poco común",
+          "rarezaColor": "#4ade80",
+          "rarezaBorder": "#22c55e",
+          "price": 200,
           "sold": false,
           "pending": false
         },
@@ -866,6 +866,22 @@
           "npc": "Piyomon",
           "npcName": "Piyomon",
           "icon": "🔥",
+          "itemId": "carta_dogmon",
+          "name": "Dogmon",
+          "cardName": "Carta: Dogmon",
+          "imagen": "https://digi-api.com/images/digimon/w/Dogmon.png",
+          "rarezaKey": "rare",
+          "rareza": "Rara",
+          "rarezaColor": "#60a5fa",
+          "rarezaBorder": "#3b82f6",
+          "price": 400,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Unimon",
+          "npcName": "Unimon",
+          "icon": "🦄",
           "itemId": "carta_sukamon",
           "name": "Sukamon",
           "cardName": "Carta: Sukamon",
@@ -879,34 +895,18 @@
           "pending": false
         },
         {
-          "npc": "Unimon",
-          "npcName": "Unimon",
-          "icon": "🦄",
-          "itemId": "carta_dondokomon",
-          "name": "Dondokomon",
-          "cardName": "Carta: Dondokomon",
-          "imagen": "https://digi-api.com/images/digimon/w/Dondokomon.png",
-          "rarezaKey": "uncommon",
-          "rareza": "Poco común",
-          "rarezaColor": "#4ade80",
-          "rarezaBorder": "#22c55e",
-          "price": 200,
-          "sold": false,
-          "pending": false
-        },
-        {
           "npc": "Monochromon",
           "npcName": "Monochromon",
           "icon": "🦕",
-          "itemId": "carta_kokabuterimon",
-          "name": "Kokabuterimon",
-          "cardName": "Carta: Kokabuterimon",
-          "imagen": "https://digi-api.com/images/digimon/w/Kokabuterimon.png",
-          "rarezaKey": "uncommon",
-          "rareza": "Poco común",
-          "rarezaColor": "#4ade80",
-          "rarezaBorder": "#22c55e",
-          "price": 200,
+          "itemId": "carta_bakemon",
+          "name": "Bakemon",
+          "cardName": "Carta: Bakemon",
+          "imagen": "https://digi-api.com/images/digimon/w/Bakemon.png",
+          "rarezaKey": "common",
+          "rareza": "Común",
+          "rarezaColor": "#94a3b8",
+          "rarezaBorder": "#64748b",
+          "price": 100,
           "sold": false,
           "pending": false
         }
@@ -949,7 +949,7 @@
         "canRequest": false
       }
     ],
-    "evolutionLockedDay": 72,
+    "evolutionLockedDay": 73,
     "naturalEvolution": "Greymon",
     "effectLabels": {},
     "evolutionRequest": null,
@@ -958,7 +958,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-25T23:18:26.010Z",
+  "exportedAt": "2026-11-28T22:55:55.201Z",
   "partida": "Prueba",
-  "lanBaseUrl": "http://192.168.0.25:3000"
+  "lanBaseUrl": "http://192.168.0.19:3000"
 }

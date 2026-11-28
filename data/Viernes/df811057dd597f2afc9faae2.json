@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "serverTime": 1795648706044,
+  "serverTime": 1795906555282,
   "saveName": "Viernes",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Viernes.png?v=1795218366555",
-  "day": 52,
-  "isDayTime": true,
+  "day": 55,
+  "isDayTime": false,
   "prosperity": 20,
   "prosperityDigimons": [
     {
@@ -90,7 +90,7 @@
       "name": "Drimogemon",
       "benefit": "⛏️ Habilita acceso a la mina",
       "image": "https://digi-api.com/images/digimon/w/Drimogemon.png",
-      "daysLeft": 8
+      "daysLeft": 5
     },
     {
       "name": "Elecmon",
@@ -165,10 +165,10 @@
       "label": "Limpieza",
       "icon": "🧹",
       "color": "#a78bfa",
-      "value": 3,
+      "value": 2,
       "max": 10,
       "contribution": 1,
-      "adjustment": 2
+      "adjustment": 1
     },
     {
       "key": "seguridad",
@@ -317,7 +317,7 @@
     "muertes": 0,
     "bits": 900,
     "bitsBanco": 1900,
-    "comida": 58,
+    "comida": 59,
     "comidaMax": 3,
     "discos": 5,
     "status": [],
@@ -328,35 +328,25 @@
         "icon": "🍖"
       },
       {
-        "key": "pez",
-        "label": "Pescado",
-        "icon": "🐟"
-      },
-      {
-        "key": "hongo",
-        "label": "Hongo",
-        "icon": "🍄"
-      },
-      {
-        "key": "guante",
-        "label": "Entrenamiento",
-        "icon": "🥊"
-      },
-      {
         "key": "caca",
         "label": "Caca",
         "icon": "💩"
+      },
+      {
+        "key": "sueno",
+        "label": "Sueno",
+        "icon": "💤"
       }
     ],
     "needs": {
       "food": {
-        "satiated": 3,
+        "satiated": 1,
         "required": 3
       },
       "caca": true,
-      "sueno": false,
+      "sueno": true,
       "training": {
-        "guante": true,
+        "guante": false,
         "escudo": false,
         "espadas": false
       }
@@ -479,17 +469,329 @@
         "subtipo": "Fruta",
         "sacia": 1,
         "cantidad": 3
+      },
+      {
+        "id": "rabano_halcon",
+        "nombre": "Rábano Halcón",
+        "icono": "🫜",
+        "tipo": "Alimento",
+        "desc": "Sacia 1 ranura de comida y otorga +5 a un atributo (modo descriptivo).",
+        "imagen": "",
+        "subtipo": "Vegetal",
+        "sacia": 1,
+        "cantidad": 1
       }
     ],
     "hasCardAlbum": false,
     "cardsAlbum": [],
     "cardMarket": {
       "active": false,
-      "day": 52,
+      "day": 55,
       "requests": []
     },
     "cardSaleRequest": null,
-    "evolutions": [],
+    "evolutions": [
+      {
+        "state": "known",
+        "name": "Angemon",
+        "key": "33a1b6ab0bad95cdebaf",
+        "fase": "Campeón",
+        "tipo": "Vacuna",
+        "image": "https://digi-api.com/images/digimon/w/Angemon.png",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 40
+        },
+        "canRequest": true
+      },
+      {
+        "state": "known",
+        "name": "Lekismon",
+        "key": "546fbdf011460b33e787",
+        "fase": "Campeón",
+        "tipo": "Datos",
+        "image": "https://digi-api.com/images/digimon/w/Lekismon.png",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "known",
+        "name": "Centalmon",
+        "key": "7d6a434fd9831bd1798a",
+        "fase": "Campeón",
+        "tipo": "Datos",
+        "image": "https://digi-api.com/images/digimon/w/Centalmon.png",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 35
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "7cdbc0efd4731e4e3c11",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 35,
+          "defensa": 30,
+          "velocidad": 45,
+          "inteligencia": 35
+        },
+        "canRequest": true
+      },
+      {
+        "state": "known",
+        "name": "Unimon",
+        "key": "ef62735b6c39d5238d60",
+        "fase": "Campeón",
+        "tipo": "Vacuna",
+        "image": "https://digi-api.com/images/digimon/w/Unimon.png",
+        "reqs": {
+          "fuerza": 35,
+          "defensa": 30,
+          "velocidad": 40,
+          "inteligencia": 35
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "b23e736c023cac37cc4a",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 30,
+          "defensa": 35,
+          "velocidad": 30,
+          "inteligencia": 40
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "17bbccff4f95749b3210",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 35,
+          "defensa": 35,
+          "velocidad": 40,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "bfd815722f60de0f47a2",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 30,
+          "defensa": 30,
+          "velocidad": 40,
+          "inteligencia": 45
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "51e11241dbb59f0c354d",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 30,
+          "velocidad": 45,
+          "inteligencia": 35
+        },
+        "canRequest": true
+      },
+      {
+        "state": "known",
+        "name": "Black Tailmon",
+        "key": "80fc2abecb5a639a010d",
+        "fase": "Campeón",
+        "tipo": "Virus",
+        "image": "https://digi-api.com/images/digimon/w/Black_Tailmon.png",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "known",
+        "name": "Galgomon",
+        "key": "11836571ad90096024a2",
+        "fase": "Campeón",
+        "tipo": "Vacuna",
+        "image": "https://digi-api.com/images/digimon/w/Galgomon.png",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "d6fc5e0a536f5ccba3ff",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "known",
+        "name": "Darcmon",
+        "key": "7dae5a92d7245db3c538",
+        "fase": "Campeón",
+        "tipo": "Vacuna",
+        "image": "https://digi-api.com/images/digimon/w/Darcmon.png",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "known",
+        "name": "Harpymon",
+        "key": "df69632b78f01d1abfd2",
+        "fase": "Campeón",
+        "tipo": "Datos",
+        "image": "https://digi-api.com/images/digimon/w/Harpymon.png",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "6b19b2b1a4a67f357ea8",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "a3f4ef4c033ac9806fe2",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "88ba17fd89bfb7df21b2",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "89a5bb32f000652a4c22",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "7a10b223322898ff983a",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "e1f6dfd9420c8aae180b",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      }
+    ],
     "evolutionLockedDay": 52,
     "naturalEvolution": "",
     "effectLabels": {},
@@ -499,7 +801,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-25T23:18:26.010Z",
+  "exportedAt": "2026-11-28T22:55:55.201Z",
   "partida": "Viernes",
-  "lanBaseUrl": "http://192.168.0.25:3000"
+  "lanBaseUrl": "http://192.168.0.19:3000"
 }

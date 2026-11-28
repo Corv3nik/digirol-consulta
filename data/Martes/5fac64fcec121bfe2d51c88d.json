@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "serverTime": 1795648706012,
+  "serverTime": 1795906555218,
   "saveName": "Martes",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Martes.png?v=1795646335601",
@@ -473,7 +473,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-25T23:18:26.010Z",
+  "exportedAt": "2026-11-28T22:55:55.201Z",
   "partida": "Martes",
-  "lanBaseUrl": "http://192.168.0.25:3000"
+  "lanBaseUrl": "http://192.168.0.19:3000"
 }

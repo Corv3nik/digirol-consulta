@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "serverTime": 1795648706043,
+  "serverTime": 1795906555281,
   "saveName": "Viernes",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Viernes.png?v=1795218366555",
-  "day": 52,
-  "isDayTime": true,
+  "day": 55,
+  "isDayTime": false,
   "prosperity": 20,
   "prosperityDigimons": [
     {
@@ -90,7 +90,7 @@
       "name": "Drimogemon",
       "benefit": "⛏️ Habilita acceso a la mina",
       "image": "https://digi-api.com/images/digimon/w/Drimogemon.png",
-      "daysLeft": 8
+      "daysLeft": 5
     },
     {
       "name": "Elecmon",
@@ -165,10 +165,10 @@
       "label": "Limpieza",
       "icon": "🧹",
       "color": "#a78bfa",
-      "value": 3,
+      "value": 2,
       "max": 10,
       "contribution": 1,
-      "adjustment": 2
+      "adjustment": 1
     },
     {
       "key": "seguridad",
@@ -276,50 +276,42 @@
     "nombre": "Paolo Verini",
     "edad": "11",
     "emblema": "Inspiración",
-    "digimon": "Guilmon",
-    "fase": "Novato",
-    "tipo": "Virus",
-    "image": "https://digi-api.com/images/digimon/w/Guilmon.png",
+    "digimon": "Gigimon",
+    "fase": "Entrenamiento II",
+    "tipo": "Datos",
+    "image": "https://digi-api.com/images/digimon/w/Gigimon.png",
     "stats": {
-      "salud": 93,
-      "espiritu": 10,
-      "fuerza": 75,
-      "defensa": 55,
-      "velocidad": 54,
-      "inteligencia": 65
+      "salud": 69,
+      "espiritu": 0,
+      "fuerza": 83,
+      "defensa": 57,
+      "velocidad": 58,
+      "inteligencia": 70
     },
     "statsBonus": {
-      "fuerza": 1,
-      "defensa": 1,
-      "velocidad": 1,
-      "inteligencia": 1
+      "fuerza": 0,
+      "defensa": 0,
+      "velocidad": 0,
+      "inteligencia": 0
     },
     "statsBonusParts": {
-      "fuerza": [
-        1
-      ],
-      "defensa": [
-        1
-      ],
-      "velocidad": [
-        1
-      ],
-      "inteligencia": [
-        1
-      ]
+      "fuerza": [],
+      "defensa": [],
+      "velocidad": [],
+      "inteligencia": []
     },
     "statSaturation": {
       "stat": null,
       "penalty": 0
     },
-    "hearts": 3,
-    "maxHearts": 3,
+    "hearts": 2,
+    "maxHearts": 2,
     "muertes": 0,
     "bits": 0,
     "bitsBanco": 0,
-    "comida": 34,
-    "comidaMax": 3,
-    "discos": 2,
+    "comida": 38,
+    "comidaMax": 2,
+    "discos": 1,
     "status": [],
     "indicators": [
       {
@@ -333,30 +325,25 @@
         "icon": "🐟"
       },
       {
-        "key": "hongo",
-        "label": "Hongo",
-        "icon": "🍄"
-      },
-      {
-        "key": "guante",
-        "label": "Entrenamiento",
-        "icon": "🥊"
-      },
-      {
         "key": "caca",
         "label": "Caca",
         "icon": "💩"
+      },
+      {
+        "key": "sueno",
+        "label": "Sueno",
+        "icon": "💤"
       }
     ],
     "needs": {
       "food": {
-        "satiated": 3,
-        "required": 3
+        "satiated": 2,
+        "required": 2
       },
       "caca": true,
-      "sueno": false,
+      "sueno": true,
       "training": {
-        "guante": true,
+        "guante": false,
         "escudo": false,
         "espadas": false
       }
@@ -371,7 +358,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 30
+        "cantidad": 32
       },
       {
         "id": "hongo",
@@ -393,15 +380,6 @@
         "imagen": "",
         "subtipo": "Vegetal",
         "sacia": 3,
-        "cantidad": 1
-      },
-      {
-        "id": "planta_lluvia",
-        "nombre": "Planta de Lluvia",
-        "icono": "🌿🌧️",
-        "tipo": "Curación",
-        "desc": "Restaura todos los corazones faltantes del personaje.",
-        "imagen": "",
         "cantidad": 1
       },
       {
@@ -432,7 +410,7 @@
         "imagen": "",
         "subtipo": "Pescado",
         "sacia": 1,
-        "cantidad": 1
+        "cantidad": 3
       },
       {
         "id": "disco_curacion",
@@ -442,28 +420,28 @@
         "desc": "Restaura 1 corazón de resistencia del personaje.",
         "imagen": "",
         "curacion": 1,
-        "cantidad": 2
+        "cantidad": 1
       }
     ],
     "hasCardAlbum": false,
     "cardsAlbum": [],
     "cardMarket": {
       "active": false,
-      "day": 52,
+      "day": 55,
       "requests": []
     },
     "cardSaleRequest": null,
     "evolutions": [],
-    "evolutionLockedDay": 52,
+    "evolutionLockedDay": 55,
     "naturalEvolution": "",
     "effectLabels": {},
     "evolutionRequest": null,
-    "playerNotes": "Protector a largo plazo:\nCasa 10 / 0",
-    "playerNotesUpdatedAt": 1795032063840,
+    "playerNotes": "Protector a largo plazo:\nCasa 30/00",
+    "playerNotesUpdatedAt": 1795898176521,
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-25T23:18:26.010Z",
+  "exportedAt": "2026-11-28T22:55:55.201Z",
   "partida": "Viernes",
-  "lanBaseUrl": "http://192.168.0.25:3000"
+  "lanBaseUrl": "http://192.168.0.19:3000"
 }

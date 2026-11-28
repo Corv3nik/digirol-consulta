@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "serverTime": 1795648706044,
+  "serverTime": 1795906555283,
   "saveName": "Viernes",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Viernes.png?v=1795218366555",
-  "day": 52,
-  "isDayTime": true,
+  "day": 55,
+  "isDayTime": false,
   "prosperity": 20,
   "prosperityDigimons": [
     {
@@ -90,7 +90,7 @@
       "name": "Drimogemon",
       "benefit": "⛏️ Habilita acceso a la mina",
       "image": "https://digi-api.com/images/digimon/w/Drimogemon.png",
-      "daysLeft": 8
+      "daysLeft": 5
     },
     {
       "name": "Elecmon",
@@ -165,10 +165,10 @@
       "label": "Limpieza",
       "icon": "🧹",
       "color": "#a78bfa",
-      "value": 3,
+      "value": 2,
       "max": 10,
       "contribution": 1,
-      "adjustment": 2
+      "adjustment": 1
     },
     {
       "key": "seguridad",
@@ -276,49 +276,49 @@
     "nombre": "Kronos Asteros",
     "edad": "10",
     "emblema": "Tenacidad",
-    "digimon": "Devidramon",
-    "fase": "Campeón",
-    "tipo": "Virus",
-    "image": "https://digi-api.com/images/digimon/w/Devidramon.png",
+    "digimon": "Dorimon",
+    "fase": "Entrenamiento II",
+    "tipo": "Datos",
+    "image": "https://digi-api.com/images/digimon/w/Dorimon.png",
     "stats": {
-      "salud": 134,
-      "espiritu": 40,
-      "fuerza": 77,
-      "defensa": 65,
-      "velocidad": 56,
-      "inteligencia": 59
+      "salud": 75,
+      "espiritu": 100,
+      "fuerza": 84,
+      "defensa": 69,
+      "velocidad": 62,
+      "inteligencia": 61
     },
     "statsBonus": {
-      "fuerza": 4,
-      "defensa": 4,
-      "velocidad": 4,
-      "inteligencia": 4
+      "fuerza": 10,
+      "defensa": 10,
+      "velocidad": 10,
+      "inteligencia": 10
     },
     "statsBonusParts": {
       "fuerza": [
-        4
+        10
       ],
       "defensa": [
-        4
+        10
       ],
       "velocidad": [
-        4
+        10
       ],
       "inteligencia": [
-        4
+        10
       ]
     },
     "statSaturation": {
       "stat": null,
       "penalty": 0
     },
-    "hearts": 4,
-    "maxHearts": 4,
+    "hearts": 2,
+    "maxHearts": 2,
     "muertes": 1,
-    "bits": 600,
-    "bitsBanco": 400,
-    "comida": 18,
-    "comidaMax": 4,
+    "bits": 300,
+    "bitsBanco": 1900,
+    "comida": 21,
+    "comidaMax": 2,
     "discos": 0,
     "status": [],
     "indicators": [
@@ -343,25 +343,25 @@
         "icon": "🍎"
       },
       {
-        "key": "guante",
-        "label": "Entrenamiento",
-        "icon": "🥊"
-      },
-      {
         "key": "caca",
         "label": "Caca",
         "icon": "💩"
+      },
+      {
+        "key": "sueno",
+        "label": "Sueno",
+        "icon": "💤"
       }
     ],
     "needs": {
       "food": {
-        "satiated": 4,
-        "required": 4
+        "satiated": 2,
+        "required": 2
       },
       "caca": true,
-      "sueno": false,
+      "sueno": true,
       "training": {
-        "guante": true,
+        "guante": false,
         "escudo": false,
         "espadas": false
       }
@@ -376,7 +376,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 7
+        "cantidad": 8
       },
       {
         "id": "pez_pequeno",
@@ -387,7 +387,7 @@
         "imagen": "",
         "subtipo": "Pescado",
         "sacia": 1,
-        "cantidad": 10
+        "cantidad": 12
       },
       {
         "id": "uva",
@@ -399,18 +399,28 @@
         "subtipo": "Fruta",
         "sacia": 2,
         "cantidad": 1
+      },
+      {
+        "id": "chatarra",
+        "nombre": "Chatarra",
+        "icono": "⚙️",
+        "tipo": "Material",
+        "desc": "Material de construcción u objeto común acumulable.",
+        "imagen": "",
+        "subtipo": "Otro",
+        "cantidad": 3
       }
     ],
     "hasCardAlbum": false,
     "cardsAlbum": [],
     "cardMarket": {
       "active": false,
-      "day": 52,
+      "day": 55,
       "requests": []
     },
     "cardSaleRequest": null,
     "evolutions": [],
-    "evolutionLockedDay": 52,
+    "evolutionLockedDay": 55,
     "naturalEvolution": "",
     "effectLabels": {},
     "evolutionRequest": null,
@@ -419,7 +429,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-25T23:18:26.010Z",
+  "exportedAt": "2026-11-28T22:55:55.201Z",
   "partida": "Viernes",
-  "lanBaseUrl": "http://192.168.0.25:3000"
+  "lanBaseUrl": "http://192.168.0.19:3000"
 }

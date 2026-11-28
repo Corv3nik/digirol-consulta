@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "serverTime": 1795648706044,
+  "serverTime": 1795906555282,
   "saveName": "Viernes",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Viernes.png?v=1795218366555",
-  "day": 52,
-  "isDayTime": true,
+  "day": 55,
+  "isDayTime": false,
   "prosperity": 20,
   "prosperityDigimons": [
     {
@@ -90,7 +90,7 @@
       "name": "Drimogemon",
       "benefit": "⛏️ Habilita acceso a la mina",
       "image": "https://digi-api.com/images/digimon/w/Drimogemon.png",
-      "daysLeft": 8
+      "daysLeft": 5
     },
     {
       "name": "Elecmon",
@@ -165,10 +165,10 @@
       "label": "Limpieza",
       "icon": "🧹",
       "color": "#a78bfa",
-      "value": 3,
+      "value": 2,
       "max": 10,
       "contribution": 1,
-      "adjustment": 2
+      "adjustment": 1
     },
     {
       "key": "seguridad",
@@ -276,59 +276,51 @@
     "nombre": "Tomas",
     "edad": "11",
     "emblema": "Determinación",
-    "digimon": "Red V-dramon",
-    "fase": "Campeón",
-    "tipo": "Virus",
-    "image": "https://digi-api.com/images/digimon/w/Red_V-dramon.png",
+    "digimon": "Savior Hackmon",
+    "fase": "Final",
+    "tipo": "Datos",
+    "image": "https://digi-api.com/images/digimon/w/Savior_Hackmon.png",
     "stats": {
-      "salud": 135,
-      "espiritu": 30,
-      "fuerza": 53,
-      "defensa": 76,
-      "velocidad": 50,
-      "inteligencia": 55
+      "salud": 171,
+      "espiritu": 100,
+      "fuerza": 57,
+      "defensa": 80,
+      "velocidad": 57,
+      "inteligencia": 59
     },
     "statsBonus": {
-      "fuerza": 3,
-      "defensa": 3,
-      "velocidad": 3,
-      "inteligencia": 3
+      "fuerza": 10,
+      "defensa": 10,
+      "velocidad": 10,
+      "inteligencia": 10
     },
     "statsBonusParts": {
       "fuerza": [
-        3
+        10
       ],
       "defensa": [
-        3
+        10
       ],
       "velocidad": [
-        3
+        10
       ],
       "inteligencia": [
-        3
+        10
       ]
     },
     "statSaturation": {
       "stat": null,
       "penalty": 0
     },
-    "hearts": 3,
-    "maxHearts": 4,
+    "hearts": 5,
+    "maxHearts": 5,
     "muertes": 0,
     "bits": 0,
-    "bitsBanco": 600,
-    "comida": 52,
-    "comidaMax": 4,
+    "bitsBanco": 1200,
+    "comida": 54,
+    "comidaMax": 5,
     "discos": 2,
-    "status": [
-      {
-        "key": "confundido",
-        "kind": "status",
-        "label": "Confundido",
-        "icon": "🌀",
-        "detail": ""
-      }
-    ],
+    "status": [],
     "indicators": [
       {
         "key": "carne",
@@ -351,25 +343,30 @@
         "icon": "🍎"
       },
       {
-        "key": "guante",
-        "label": "Entrenamiento",
-        "icon": "🥊"
+        "key": "zanahoria",
+        "label": "Zanahoria",
+        "icon": "🥕"
       },
       {
         "key": "caca",
         "label": "Caca",
         "icon": "💩"
+      },
+      {
+        "key": "sueno",
+        "label": "Sueno",
+        "icon": "💤"
       }
     ],
     "needs": {
       "food": {
-        "satiated": 4,
-        "required": 4
+        "satiated": 5,
+        "required": 5
       },
       "caca": true,
-      "sueno": false,
+      "sueno": true,
       "training": {
-        "guante": true,
+        "guante": false,
         "escudo": false,
         "espadas": false
       }
@@ -384,7 +381,7 @@
         "imagen": "",
         "subtipo": "Pescado",
         "sacia": 1,
-        "cantidad": 8
+        "cantidad": 4
       },
       {
         "id": "carne",
@@ -395,7 +392,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 34
+        "cantidad": 38
       },
       {
         "id": "hongo",
@@ -457,7 +454,7 @@
         "imagen": "",
         "subtipo": "Vegetal",
         "sacia": 1,
-        "cantidad": 2
+        "cantidad": 4
       },
       {
         "id": "hielo_4856",
@@ -478,18 +475,28 @@
         "imagen": "",
         "subtipo": "Otro",
         "cantidad": 4
+      },
+      {
+        "id": "chatarra",
+        "nombre": "Chatarra",
+        "icono": "⚙️",
+        "tipo": "Material",
+        "desc": "Material de construcción u objeto común acumulable.",
+        "imagen": "",
+        "subtipo": "Otro",
+        "cantidad": 2
       }
     ],
     "hasCardAlbum": false,
     "cardsAlbum": [],
     "cardMarket": {
       "active": false,
-      "day": 52,
+      "day": 55,
       "requests": []
     },
     "cardSaleRequest": null,
     "evolutions": [],
-    "evolutionLockedDay": 52,
+    "evolutionLockedDay": 55,
     "naturalEvolution": "",
     "effectLabels": {},
     "evolutionRequest": null,
@@ -498,7 +505,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-25T23:18:26.010Z",
+  "exportedAt": "2026-11-28T22:55:55.201Z",
   "partida": "Viernes",
-  "lanBaseUrl": "http://192.168.0.25:3000"
+  "lanBaseUrl": "http://192.168.0.19:3000"
 }
