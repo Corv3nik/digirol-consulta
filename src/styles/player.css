@@ -99,6 +99,86 @@ button { font-family: inherit; }
 .btn-secondary.small { padding: 8px 14px; font-size: 0.78rem; }
 .btn-secondary:active { transform: translateY(1px); }
 
+/* ---------- Login unico ---------- */
+.login-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  z-index: 40;
+  overflow-y: auto;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 26px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(28, 20, 48, 0.96), rgba(15, 10, 26, 0.98));
+  box-shadow: var(--shadow);
+}
+
+.login-logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--gold);
+}
+.login-logo span { color: var(--violet-soft); }
+.login-card h1 { margin: 2px 0 0; font-size: 1.35rem; text-align: center; }
+.login-subtitle { margin: 0 0 6px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+.login-card label { font-size: 0.74rem; font-weight: 700; color: var(--gold-soft); }
+.login-card input {
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 197, 66, 0.28);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.login-card input:focus { outline: 2px solid rgba(245, 197, 66, 0.45); }
+.login-token-hint, .login-footnote { margin: 0; font-size: 0.69rem; color: var(--muted); line-height: 1.45; }
+.login-footnote { text-align: center; }
+.login-error {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+  font-size: 0.76rem;
+}
+.login-card .btn-primary { margin-top: 4px; width: 100%; }
+.login-saved { margin-top: 6px; border-top: 1px dashed var(--border); padding-top: 10px; }
+.login-saved > span { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 7px; }
+.login-saved-remove {
+  float: right;
+  opacity: 0.6;
+  font-size: 0.72rem;
+  padding: 0 2px;
+}
+.login-saved button {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+}
+
 /* ---------- Layout ---------- */
 .app {
   max-width: 640px;
@@ -135,6 +215,17 @@ button { font-family: inherit; }
   white-space: nowrap;
 }
 
+.login-switch-btn {
+  display: block;
+  margin: 0 0 4px auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: rgba(139, 92, 246, 0.14);
+  color: #c4b5fd;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
 .static-lan-config-btn {
   flex: 0 0 auto;
   padding: 5px 9px;

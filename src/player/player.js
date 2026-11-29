@@ -71,7 +71,9 @@
     return new URLSearchParams(location.search).get('token') || '';
   }
 
-  const token = getToken();
+  let token = getToken();
+  let currentJugador = '';
+  let currentTable = '';
   // GitHub Pages sirve el HTML sin servidor: solo lectura desde un JSON congelado.
   const params = new URLSearchParams(location.search);
   const partidaParam = String(params.get('partida') || '');
@@ -144,6 +146,112 @@
     return [...new Set([stored, ...published].map(normalizeLanBase).filter(Boolean))];
   }
 
+  // ---------- Login unico (nombre de jugador + token) ----------
+  const LOGIN_KEY = 'digirol_login_v1:';
+  const LOGIN_LAST_KEY = 'digirol_login_last_v1';
+
+  function normalizePlayerName(value) {
+    return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  function toHex(bytes) {
+    return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function sha256Bytes(text) {
+    if (!globalThis.crypto || !crypto.subtle) {
+      throw new Error('Este navegador no permite cifrado en una dirección HTTP. Abre el enlace de GitHub (HTTPS) o localhost.');
+    }
+    return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  }
+
+  async function nameKeyFor(value) {
+    return toHex(await sha256Bytes(normalizePlayerName(value)));
+  }
+
+  function bytesFromBase64(value) {
+    const binary = atob(String(value || ''));
+    const out = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+    return out;
+  }
+
+  async function decryptSnapshot(bundle, tokenValue) {
+    if (!bundle || bundle.v !== 1 || !bundle.data) throw new Error('Instantánea no válida.');
+    const key = await crypto.subtle.importKey('raw', await sha256Bytes(String(tokenValue || '').trim().toLowerCase()),
+      { name: 'AES-GCM' }, false, ['decrypt']);
+    const data = bytesFromBase64(bundle.data);
+    const tag = bytesFromBase64(bundle.tag);
+    const combined = new Uint8Array(data.length + tag.length);
+    combined.set(data);
+    combined.set(tag, data.length);
+    const plain = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: bytesFromBase64(bundle.iv) }, key, combined);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  function readHandoff() {
+    try {
+      const values = new URLSearchParams(location.hash.replace(/^#/, ''));
+      const jugador = normalizePlayerName(values.get('j'));
+      const value = String(values.get('t') || '').trim().toLowerCase();
+      if (!jugador || !/^[a-f0-9]{16,64}$/.test(value)) return null;
+      return { jugador, token: value };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function clearHandoff() {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+  }
+
+  function listSavedProfiles() {
+    const out = [];
+    try {
+      const names = Object.keys(localStorage).filter((k) => k.startsWith(LOGIN_KEY));
+      for (const key of names) {
+        const entry = JSON.parse(localStorage.getItem(key) || 'null');
+        if (entry && entry.jugador && entry.token) out.push(entry);
+      }
+    } catch (_) {}
+    return out.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  }
+
+  function saveProfile(jugador, tokenValue, table) {
+    try {
+      const key = `${LOGIN_KEY}${normalizePlayerName(jugador)}`;
+      localStorage.setItem(key, JSON.stringify({
+        jugador,
+        token: String(tokenValue).trim().toLowerCase(),
+        table: table || '',
+        savedAt: Date.now(),
+      }));
+      localStorage.setItem(LOGIN_LAST_KEY, normalizePlayerName(jugador));
+    } catch (_) {}
+  }
+
+  function removeProfile(jugador) {
+    try {
+      localStorage.removeItem(`${LOGIN_KEY}${normalizePlayerName(jugador)}`);
+      if (localStorage.getItem(LOGIN_LAST_KEY) === normalizePlayerName(jugador)) {
+        localStorage.removeItem(LOGIN_LAST_KEY);
+      }
+    } catch (_) {}
+  }
+
+  function lastSavedProfile() {
+    const key = LOGIN_LAST_KEY;
+    try {
+      const name = localStorage.getItem(key);
+      if (!name) return null;
+      const entry = JSON.parse(localStorage.getItem(`${LOGIN_KEY}${name}`) || 'null');
+      return entry && entry.jugador && entry.token ? entry : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   let shellmonNewsCollapsed = false;
   let nativeResidentsCollapsed = readStoredFlag(NATIVE_RESIDENTS_KEY);
   let evoAnimating = false;
@@ -166,13 +274,10 @@
   // ---------- Arranque / errores ----------
   function staticFallbackUrl() {
     const base = String((current && current.publicBaseUrl) || '').replace(/\/$/, '');
-    if (!base || !token) return '';
-    const rawTable = String((current && current.saveName) || partida || '');
-    const table = /^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$/.test(rawTable) ? rawTable : '';
-    const query = table
-      ? `?partida=${encodeURIComponent(table)}&token=${encodeURIComponent(token)}`
-      : `?token=${encodeURIComponent(token)}`;
-    return `${base}/player.html${query}`;
+    if (!base || !token || !currentJugador) return '';
+    // El fragmento no se envia al servidor: trae las credenciales a la vista
+    // estatica sin dejar el token en la URL ni en el historial.
+    return `${base}/#j=${encodeURIComponent(currentJugador)}&t=${encodeURIComponent(token)}`;
   }
 
   function showError(title, message) {
@@ -589,6 +694,7 @@
     const wasBooted = booted;
     booted = true;
     current = data;
+    if (data && data.jugador && !currentJugador) currentJugador = normalizePlayerName(data.jugador);
     lastStateAt = Date.now();
 
     hideBoot();
@@ -1548,9 +1654,11 @@
 
     const openLan = () => {
       const base = staticLanBases[0];
-      if (!base || !token) return;
-      const tableQuery = table ? `?partida=${encodeURIComponent(table)}` : '';
-      location.href = `${base}/p/${encodeURIComponent(token)}${tableQuery}`;
+      const jugador = currentJugador || String((data && data.jugador) || '');
+      if (!base || !token || !jugador) return;
+      // Se navega al enlace unico de la LAN; las credenciales viajan en el
+      // fragmento (#), que no se envia al servidor ni queda en el historial.
+      location.href = `${base}/p/#j=${encodeURIComponent(jugador)}&t=${encodeURIComponent(token)}`;
     };
 
     if (lanBtn) {
@@ -1601,28 +1709,228 @@
     banner.hidden = false;
   }
 
-  async function loadOnce() {
-    if (!token) {
-      showError('Enlace incompleto', 'Falta el identificador del jugador en la direccion. Usa el enlace que te dio el Master.');
-      return;
-    }
-    if (STATIC_MODE) {
+  // ---------- Pantalla de ingreso ----------
+  let savedProfiles = [];
+
+  function safeTable(value) {
+    const text = String(value || '');
+    return /^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$/.test(text) ? text : '';
+  }
+
+  function setLoginError(message) {
+    const el = $('loginError');
+    if (!el) return;
+    el.textContent = message || '';
+    el.hidden = !message;
+  }
+
+  function renderSavedProfiles() {
+    const wrap = $('loginSavedWrap');
+    const list = $('loginSaved');
+    if (!wrap || !list) return;
+    savedProfiles = listSavedProfiles();
+    list.innerHTML = '';
+    savedProfiles.forEach((entry, index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.index = String(index);
+      btn.textContent = `👤 ${entry.jugador}${entry.table ? ` · ${entry.table}` : ''}`;
+      const remove = document.createElement('span');
+      remove.className = 'login-saved-remove';
+      remove.dataset.remove = String(index);
+      remove.title = 'Olvidar este perfil';
+      remove.textContent = '✕';
+      btn.appendChild(remove);
+      list.appendChild(btn);
+    });
+    wrap.hidden = savedProfiles.length === 0;
+  }
+
+  function showLoginScreen(message) {
+    setLoginError(message || '');
+    renderSavedProfiles();
+    const screen = $('loginScreen');
+    if (screen) screen.hidden = false;
+    $('bootScreen').hidden = true;
+    $('errorScreen').hidden = true;
+    $('app').hidden = true;
+    const btn = $('loginSwitchBtn');
+    if (btn) btn.hidden = true;
+    const input = $('loginName');
+    if (input && !input.value) input.focus();
+  }
+
+  function hideLoginScreen() {
+    const screen = $('loginScreen');
+    if (screen) screen.hidden = true;
+    $('bootScreen').hidden = true;
+    $('errorScreen').hidden = true;
+    const btn = $('loginSwitchBtn');
+    if (btn) btn.hidden = false;
+  }
+
+  async function findStaticProfile(nameKey, tokenValue) {
+    let tables = [];
+    try {
+      const res = await fetch('estado.json', { cache: 'no-store' });
+      if (res.ok) {
+        const status = await res.json();
+        tables = (Array.isArray(status.tables) ? status.tables : [])
+          .map((entry) => safeTable(entry && entry.name))
+          .filter(Boolean);
+      }
+    } catch (_) {}
+    const fallback = safeTable(currentTable || partida);
+    if (!tables.length && fallback) tables = [fallback];
+    if (!tables.length) throw new Error('No se pudo leer la lista de mesas publicadas.');
+
+    for (const table of tables) {
+      const res = await fetch(`data/${encodeURIComponent(table)}/${nameKey}.enc`, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const bundle = await res.json();
+      let data;
       try {
-        const folder = partida ? `data/${encodeURIComponent(partida)}/` : 'data/';
-        let res = await fetch(`${folder}${encodeURIComponent(token)}.json`, { cache: 'no-store' });
-        // Compatibilidad: los enlaces antiguos guardados antes de publicar por partida.
-        if (!res.ok && partida) {
-          res = await fetch(`data/${encodeURIComponent(token)}.json`, { cache: 'no-store' });
+        data = await decryptSnapshot(bundle, tokenValue);
+      } catch (_) {
+        throw new Error('Token incorrecto. Pídele uno nuevo al Master.');
+      }
+      return { data, table };
+    }
+    return null;
+  }
+
+  async function loginOnLan(name, tokenValue) {
+    let res;
+    try {
+      res = await fetch('/api/player/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jugador: name, token: tokenValue }),
+      });
+    } catch (_) {
+      throw new Error('No se pudo conectar con el Master. Verifica que estén en la misma Wi‑Fi.');
+    }
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || !body.ok) throw new Error(body.error || 'No se pudo ingresar.');
+    return body;
+  }
+
+  async function tryLogin(name, tokenValue, options = {}) {
+    const jugador = normalizePlayerName(name);
+    const value = String(tokenValue || '').trim().toLowerCase();
+    if (!jugador || !/^[a-f0-9]{16,64}$/.test(value)) {
+      if (!options.silent) setLoginError('Escribe tu nombre de jugador y el token que te dio el Master.');
+      return false;
+    }
+    try {
+      let data = null;
+      let table = '';
+      if (STATIC_MODE) {
+        const found = await findStaticProfile(await nameKeyFor(jugador), value);
+        if (!found) {
+          if (!options.silent) {
+            setLoginError('No encontramos ese nombre de jugador. Usa tu nombre (por ejemplo Spike), no el del personaje.');
+          }
+          return false;
         }
-        if (!res.ok) throw new Error('No se encontró la instantánea de este jugador');
-        const data = await res.json();
+        data = found.data;
+        table = found.table;
+      } else {
+        const info = await loginOnLan(jugador, value);
+        table = info.table || '';
+      }
+      token = value;
+      currentJugador = jugador;
+      currentTable = table;
+      saveProfile(jugador, value, table);
+      hideLoginScreen();
+      if (STATIC_MODE) {
         showStaticBanner(data);
         render(data);
-      } catch (err) {
-        showError('Consulta no disponible', `${err.message || 'No se pudo leer la instantánea.'} Pide un enlace nuevo al Master.`);
+      } else {
+        await loadOnce();
       }
+      return true;
+    } catch (err) {
+      if (!options.silent) setLoginError(err.message || 'No se pudo ingresar.');
+      return false;
+    }
+  }
+
+  async function bootLogin() {
+    const handoff = readHandoff();
+    if (handoff) {
+      const ok = await tryLogin(handoff.jugador, handoff.token, { silent: true });
+      clearHandoff();
+      if (ok) return;
+    }
+    // Enlaces legacy ?token=...: en LAN se conserva el acceso directo; en la
+    // consulta estatica se completa el nombre con un perfil ya guardado.
+    if (token) {
+      if (!STATIC_MODE) {
+        hideLoginScreen();
+        await loadOnce();
+        return;
+      }
+      const match = listSavedProfiles().find((entry) => entry.token === token);
+      if (match && await tryLogin(match.jugador, match.token, { silent: true })) return;
+      const tokenInput = $('loginToken');
+      if (tokenInput) tokenInput.value = token;
+      showLoginScreen('Escribe tu nombre de jugador para usar este token.');
       return;
     }
+    const saved = lastSavedProfile();
+    if (saved && await tryLogin(saved.jugador, saved.token, { silent: true })) return;
+    showLoginScreen();
+  }
+
+  function setupLogin() {
+    const form = $('loginForm');
+    if (form) {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const submit = $('loginSubmit');
+        if (submit) submit.disabled = true;
+        const name = $('loginName') && $('loginName').value;
+        const value = $('loginToken') && $('loginToken').value;
+        await tryLogin(name, value);
+        if (submit) submit.disabled = false;
+      });
+    }
+    const savedList = $('loginSaved');
+    if (savedList) {
+      savedList.addEventListener('click', async (event) => {
+        const remove = event.target.closest('[data-remove]');
+        if (remove) {
+          const entry = savedProfiles[Number(remove.dataset.remove)];
+          if (entry) removeProfile(entry.jugador);
+          renderSavedProfiles();
+          return;
+        }
+        const btn = event.target.closest('button[data-index]');
+        if (!btn) return;
+        const entry = savedProfiles[Number(btn.dataset.index)];
+        if (entry) await tryLogin(entry.jugador, entry.token);
+      });
+    }
+    const switchBtn = $('loginSwitchBtn');
+    if (switchBtn) {
+      switchBtn.addEventListener('click', () => {
+        closeStream();
+        setLive(false);
+        token = '';
+        currentJugador = '';
+        currentTable = '';
+        const nameInput = $('loginName');
+        const tokenInput = $('loginToken');
+        if (nameInput) nameInput.value = '';
+        if (tokenInput) tokenInput.value = '';
+        showLoginScreen('Ingresa con otro jugador.');
+      });
+    }
+  }
+
+  async function loadOnce() {
     try {
       const res = await fetch(`/api/player/${token}`, { cache: 'no-store' });
       const data = await res.json();
@@ -1684,6 +1992,7 @@
   }
 
   // ---------- Init ----------
+  setupLogin();
   setupTabs();
   setupNotes();
   setupEvolutionModal();
@@ -1694,5 +2003,5 @@
   setupCardAlbumModal();
   setupCardMarket();
   startHeartbeat();
-  loadOnce();
+  bootLogin();
 })();

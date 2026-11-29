@@ -26,6 +26,28 @@
     </div>
   </div>
 
+  <div id="loginScreen" class="login-screen" hidden>
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="login-logo">DIGI<span>ROL</span></div>
+      <h1>Mi planilla</h1>
+      <p class="login-subtitle">Un solo acceso para todas las mesas.</p>
+      <label for="loginName">Nombre de jugador</label>
+      <input id="loginName" name="username" type="text" inputmode="text" autocomplete="username"
+             placeholder="Ej. Spike" maxlength="40" required>
+      <label for="loginToken">Token del Master</label>
+      <input id="loginToken" name="password" type="password" autocomplete="current-password"
+             placeholder="Solo la primera vez" maxlength="64">
+      <p class="login-token-hint">El Master te lo entrega una única vez. Quedará guardado en este dispositivo.</p>
+      <p id="loginError" class="login-error" hidden></p>
+      <button id="loginSubmit" class="btn-primary" type="submit">Ingresar</button>
+      <div id="loginSavedWrap" class="login-saved" hidden>
+        <span>O ingresar como:</span>
+        <div id="loginSaved"></div>
+      </div>
+      <p class="login-footnote">Tu nombre de jugador no es el del personaje (por ejemplo: Spike, no Ian Franco).</p>
+    </form>
+  </div>
+
   <div id="app" class="app" hidden>
     <div id="staticBanner" class="static-banner" hidden>
       <span class="static-banner-icon">📄</span>
@@ -50,6 +72,7 @@
           <span class="day-pill day-phase-pill" id="dayPhasePill">☀️ Día</span>
         </div>
         <div class="hero-connection">
+          <button id="loginSwitchBtn" class="login-switch-btn" type="button" hidden title="Cambiar de jugador">🔑 Cambiar jugador</button>
           <p class="player-name" id="playerName">👤 Jugador</p>
           <span class="live-pill" id="livePill"><span class="live-dot"></span> En Línea</span>
         </div>
