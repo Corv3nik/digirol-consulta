@@ -288,6 +288,7 @@
 
   let shellmonNewsCollapsed = false;
   let nativeResidentsCollapsed = readStoredFlag(NATIVE_RESIDENTS_KEY);
+  const expandedComfortKeys = new Set();
   let evoAnimating = false;
   let pendingRenderData = null;
 
@@ -453,6 +454,25 @@
       nativeResidentsCollapsed = !nativeResidentsCollapsed;
       writeStoredFlag(NATIVE_RESIDENTS_KEY, nativeResidentsCollapsed);
       applyNativeResidentsCollapse();
+    });
+  }
+
+  function setupComfortSourcesToggle() {
+    const box = $('comfortMetersPlayer');
+    if (!box) return;
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-comfort-toggle]');
+      if (!btn) return;
+      const key = btn.dataset.comfortToggle;
+      const sources = box.querySelector(`[data-comfort-sources="${key}"]`);
+      if (!sources) return;
+      const expanded = !expandedComfortKeys.has(key);
+      if (expanded) expandedComfortKeys.add(key);
+      else expandedComfortKeys.delete(key);
+      sources.hidden = !expanded;
+      btn.setAttribute('aria-expanded', String(expanded));
+      btn.textContent = expanded ? 'Ocultar ▲' : 'Origen ▾';
+      btn.classList.toggle('is-open', expanded);
     });
   }
 
@@ -1417,6 +1437,19 @@
       comfortBox.innerHTML = comforts.map((c) => {
         const value = Math.max(0, Math.min(10, Number(c.value) || 0));
         const color = c.color || '#f5c542';
+        const key = String(c.key || c.label || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+        const open = expandedComfortKeys.has(key);
+        const sources = Array.isArray(c.sources) ? c.sources : [];
+        const sourcesHtml = sources.length
+          ? sources.map((source) => {
+            const delta = num(source && source.delta);
+            const sign = delta > 0 ? '+' : '';
+            return `<li class="comfort-source ${esc((source && source.kind) || '')}">`
+              + `<span class="comfort-source-delta ${delta >= 0 ? 'plus' : 'minus'}">${sign}${delta}</span>`
+              + `<span class="comfort-source-label">${esc((source && source.label) || '')}</span>`
+              + `</li>`;
+          }).join('')
+          : '<li class="comfort-source empty">Sin aportes registrados</li>';
         const blocks = Array.from({ length: 10 }, (_, index) => {
           const filled = index < value;
           return `<span class="comfort-block${filled ? ' filled' : ''}"${filled ? ` style="background:${esc(color)};box-shadow:0 0 6px ${esc(color)}66;"` : ''}></span>`;
@@ -1425,8 +1458,10 @@
           <div class="comfort-row" style="--comfort-color:${esc(color)};">
             <div class="comfort-head">
               <span>${esc(c.icon || '')} ${esc(c.label || '')}</span>
+              <button type="button" class="comfort-source-toggle${open ? ' is-open' : ''}" data-comfort-toggle="${esc(key)}" aria-expanded="${open}" title="Ver el origen de los puntos">${open ? 'Ocultar ▲' : 'Origen ▾'}</button>
             </div>
             <div class="comfort-track" title="${esc(c.label || '')}: ${value} punto(s)">${blocks}</div>
+            <ul class="comfort-sources" data-comfort-sources="${esc(key)}"${open ? '' : ' hidden'}>${sourcesHtml}</ul>
           </div>`;
       }).join('');
     }
@@ -1443,6 +1478,7 @@
         const initial = (d.name || '?').charAt(0);
         const daysLeft = Math.max(0, Math.trunc(num(d.daysLeft)));
         const onExpedition = d.name === 'Drimogemon' && daysLeft > 0;
+        const drimogemonReady = d.name === 'Drimogemon' && daysLeft === 0;
         const isShellmon = d.name === 'Shellmon';
         const hasNews = isShellmon && news.length > 0;
         const shellmonAttrs = hasNews ? ' data-shellmon-toggle role="button" tabindex="0"' : '';
@@ -1463,6 +1499,9 @@
           : owned <= 0 ? 'Sin carta'
           : 'Vender';
         const sellDisabled = !cardRequest || cardRequest.sold || salePendingHere || saleBlocked || owned <= 0 || !char.hasCardAlbum;
+        const merchantNote = cardRequest
+          ? '<span class="prosperity-merchant-note">🃏 Busca cartas para comprar · tienda nivel 5</span>'
+          : '';
         const cardMarketHtml = cardRequest ? `
           <div class="prosperity-card-market${salePendingHere ? ' is-pending' : ''}" data-market-npc="${esc(cardRequest.npc)}" style="--card-rarity:${esc(cardRequest.rarezaColor || '#64748b')};">
             <span class="prosperity-card-market-label">Se busca</span>
@@ -1494,7 +1533,13 @@
             <div class="prosperity-body">
               <strong>${esc(d.name)}${onExpedition ? ' <span class="prosperity-expedition-note">(En expedición)</span>' : ''}</strong>
               <span>${esc(d.benefit || 'Digimon activo en la ciudad')}</span>
+              ${merchantNote}
             </div>
+            ${drimogemonReady ? `
+              <div class="prosperity-drimogemon-ready" title="Expedición disponible por 1000 bits">
+                <span class="prosperity-drimogemon-label">✅ Disponible</span>
+                <span class="prosperity-drimogemon-price">1000 bits</span>
+              </div>` : ''}
             ${onExpedition ? `
               <div class="prosperity-expedition" title="Días de expedición restantes">
                 <span class="prosperity-expedition-days">${daysLeft}</span>
@@ -2075,6 +2120,7 @@
   setupInventoryFilters();
   setupShellmonToggle();
   setupNativeResidentsToggle();
+  setupComfortSourcesToggle();
   setupImageLightbox();
   setupCardAlbumModal();
   setupCardMarket();
