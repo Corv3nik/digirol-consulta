@@ -88,6 +88,7 @@
   let retryTimer = null;
   let inventoryFilter = 'Todos';
   let staticLanBases = [];
+  let publishedLanBases = [];
   const NATIVE_RESIDENTS_KEY = 'digirol_player_native_residents_collapsed';
   const LAN_OVERRIDE_KEY = 'digirol_lan_base';
 
@@ -1532,6 +1533,10 @@
     banner.title = `${name} · Día ${day} · instantánea del ${whenText} · si cambias de Wi-Fi, toca ⚙️`;
     $('staticBannerText').textContent = 'Vista solo lectura';
 
+    const published = Array.isArray(data && data.lanBaseUrls)
+      ? data.lanBaseUrls
+      : [(data && data.lanBaseUrl) || ''];
+    publishedLanBases = [...new Set(published.map(normalizeLanBase).filter(Boolean))];
     staticLanBases = buildLanBases(data);
     const lanBtn = $('staticLanBtn');
     const lanConfigBtn = $('staticLanConfigBtn');
@@ -1561,6 +1566,7 @@
         if (!config) return;
         config.hidden = !config.hidden;
         if (!config.hidden && input) {
+          input.setCustomValidity('');
           input.value = getLanOverride() || staticLanBases[0] || '';
           input.focus();
         }
@@ -1570,12 +1576,20 @@
     const saveBtn = $('staticLanSaveBtn');
     if (saveBtn && input) {
       saveBtn.onclick = () => {
-        const base = setLanOverride(input.value);
-        if (!base) {
-          alert('Escribe una dirección válida, por ejemplo http://192.168.0.25:3000');
-          return;
+        if (!String(input.value || '').trim()) {
+          // Dejarlo vacio restaura las direcciones que vinieron en la instantanea.
+          setLanOverride('');
+          staticLanBases = [...publishedLanBases];
+        } else {
+          const base = setLanOverride(input.value);
+          if (!base) {
+            input.setCustomValidity('Escribe una dirección válida, por ejemplo http://192.168.0.25:3000');
+            input.reportValidity();
+            return;
+          }
+          input.setCustomValidity('');
+          staticLanBases = [base, ...publishedLanBases.filter((entry) => entry !== base)];
         }
-        staticLanBases = [base, ...staticLanBases.filter((entry) => entry !== base)];
         if (lanBtn) lanBtn.dataset.bases = JSON.stringify(staticLanBases);
         if (config) config.hidden = true;
       };
