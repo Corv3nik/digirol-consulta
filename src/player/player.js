@@ -1784,18 +1784,19 @@
     if (!tables.length && fallback) tables = [fallback];
     if (!tables.length) throw new Error('No se pudo leer la lista de mesas publicadas.');
 
+    let nameFound = false;
     for (const table of tables) {
       const res = await fetch(`data/${encodeURIComponent(table)}/${nameKey}.enc`, { cache: 'no-store' });
       if (!res.ok) continue;
+      nameFound = true;
       const bundle = await res.json();
-      let data;
       try {
-        data = await decryptSnapshot(bundle, tokenValue);
+        return { data: await decryptSnapshot(bundle, tokenValue), table };
       } catch (_) {
-        throw new Error('Token incorrecto. Pídele uno nuevo al Master.');
+        // El mismo nombre puede existir en otra mesa con otro token: seguir buscando.
       }
-      return { data, table };
     }
+    if (nameFound) throw new Error('Token incorrecto. Pídele uno nuevo al Master.');
     return null;
   }
 
