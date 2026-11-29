@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "serverTime": 1795906555271,
+  "serverTime": 1795912979696,
   "saveName": "Sabados",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Sabados.png?v=1795039878048",
@@ -258,41 +258,41 @@
     }
   ],
   "character": {
-    "id": 1788873382169,
-    "jugador": "Negro",
-    "nombre": "Yoshimoto Shizuka",
-    "edad": "13",
-    "emblema": "Amistad",
-    "digimon": "Black Tailmon",
+    "id": 1788873270676,
+    "jugador": "Marcos",
+    "nombre": "Alesi Rosmaneroff",
+    "edad": "11",
+    "emblema": "Esperanza",
+    "digimon": "Angemon",
     "fase": "Campeón",
-    "tipo": "Virus",
-    "image": "https://digi-api.com/images/digimon/w/Black_Tailmon.png",
+    "tipo": "Vacuna",
+    "image": "https://digi-api.com/images/digimon/w/Angemon.png",
     "stats": {
-      "salud": 142,
-      "espiritu": 15,
-      "fuerza": 54,
-      "defensa": 64,
-      "velocidad": 61,
-      "inteligencia": 53
+      "salud": 140,
+      "espiritu": 25,
+      "fuerza": 51,
+      "defensa": 65,
+      "velocidad": 49,
+      "inteligencia": 61
     },
     "statsBonus": {
-      "fuerza": 1,
-      "defensa": 1,
-      "velocidad": 1,
-      "inteligencia": 1
+      "fuerza": 2,
+      "defensa": 2,
+      "velocidad": 2,
+      "inteligencia": 2
     },
     "statsBonusParts": {
       "fuerza": [
-        1
+        2
       ],
       "defensa": [
-        1
+        2
       ],
       "velocidad": [
-        1
+        2
       ],
       "inteligencia": [
-        1
+        2
       ]
     },
     "statSaturation": {
@@ -303,8 +303,8 @@
     "maxHearts": 4,
     "muertes": 0,
     "bits": 0,
-    "bitsBanco": 0,
-    "comida": 10,
+    "bitsBanco": 1600,
+    "comida": 14,
     "comidaMax": 4,
     "discos": 0,
     "status": [],
@@ -363,45 +363,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 6
-      },
-      {
-        "id": "chatarra",
-        "nombre": "Chatarra",
-        "icono": "⚙️",
-        "tipo": "Material",
-        "desc": "Material de construcción u objeto común acumulable.",
-        "imagen": "",
-        "subtipo": "Otro",
         "cantidad": 4
-      },
-      {
-        "id": "caldero",
-        "nombre": "Caldero",
-        "icono": "🍲",
-        "tipo": "General",
-        "desc": "Utensillo de cocina",
-        "imagen": "",
-        "subtipo": "Otro",
-        "cantidad": 1
-      },
-      {
-        "id": "polvo_picante_9803",
-        "nombre": "Polvo Picante 9803",
-        "icono": "📦",
-        "tipo": "Objeto",
-        "desc": "",
-        "imagen": "",
-        "cantidad": 1
-      },
-      {
-        "id": "telaraa_5061",
-        "nombre": "Telaraa 5061",
-        "icono": "📦",
-        "tipo": "Objeto",
-        "desc": "",
-        "imagen": "",
-        "cantidad": 2
       },
       {
         "id": "pez_pequeno",
@@ -412,18 +374,28 @@
         "imagen": "",
         "subtipo": "Pescado",
         "sacia": 1,
-        "cantidad": 2
+        "cantidad": 6
       },
       {
-        "id": "banana",
-        "nombre": "Banana",
-        "icono": "🍌",
+        "id": "hongo",
+        "nombre": "Hongo",
+        "icono": "🍄",
         "tipo": "Alimento",
-        "desc": "Sacia 1 ranura de comida (tipo fruta).",
+        "desc": "Sacia 1 ranura de comida (tipo vegetal).",
         "imagen": "",
-        "subtipo": "Fruta",
+        "subtipo": "Vegetal",
         "sacia": 1,
-        "cantidad": 2
+        "cantidad": 4
+      },
+      {
+        "id": "chatarra",
+        "nombre": "Chatarra",
+        "icono": "⚙️",
+        "tipo": "Material",
+        "desc": "Material de construcción u objeto común acumulable.",
+        "imagen": "",
+        "subtipo": "Otro",
+        "cantidad": 1
       }
     ],
     "hasCardAlbum": false,
@@ -435,16 +407,16 @@
     },
     "cardSaleRequest": null,
     "evolutions": [],
-    "evolutionLockedDay": 35,
+    "evolutionLockedDay": null,
     "naturalEvolution": "",
     "effectLabels": {},
     "evolutionRequest": null,
     "playerNotes": "",
-    "playerNotesUpdatedAt": 0,
+    "playerNotesUpdatedAt": 1795645451973,
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-28T22:55:55.201Z",
+  "exportedAt": "2026-11-29T00:42:59.617Z",
   "partida": "Sabados",
-  "lanBaseUrl": "http://192.168.0.19:3000"
+  "lanBaseUrl": "http://192.168.100.162:3000"
 }

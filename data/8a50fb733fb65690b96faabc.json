@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "serverTime": 1795906555269,
+  "serverTime": 1795912979703,
   "saveName": "Sabados",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Sabados.png?v=1795039878048",
@@ -258,41 +258,42 @@
     }
   ],
   "character": {
-    "id": 1788873270676,
-    "jugador": "Marcos",
-    "nombre": "Alesi Rosmaneroff",
-    "edad": "11",
-    "emblema": "Esperanza",
-    "digimon": "Angemon",
+    "id": 1788873293863,
+    "jugador": "Spike",
+    "nombre": "Ian Franco",
+    "edad": "12",
+    "emblema": "Sinceridad",
+    "digimon": "Rukamon",
     "fase": "Campeón",
     "tipo": "Vacuna",
-    "image": "https://digi-api.com/images/digimon/w/Angemon.png",
+    "image": "https://digi-api.com/images/digimon/w/Rukamon.png",
     "stats": {
-      "salud": 140,
-      "espiritu": 25,
-      "fuerza": 51,
-      "defensa": 65,
-      "velocidad": 49,
-      "inteligencia": 61
+      "salud": 135,
+      "espiritu": 15,
+      "fuerza": 50,
+      "defensa": 61,
+      "velocidad": 52,
+      "inteligencia": 54
     },
     "statsBonus": {
-      "fuerza": 2,
-      "defensa": 2,
-      "velocidad": 2,
-      "inteligencia": 2
+      "fuerza": 1,
+      "defensa": 1,
+      "velocidad": 1,
+      "inteligencia": -9
     },
     "statsBonusParts": {
       "fuerza": [
-        2
+        1
       ],
       "defensa": [
-        2
+        1
       ],
       "velocidad": [
-        2
+        1
       ],
       "inteligencia": [
-        2
+        1,
+        -10
       ]
     },
     "statSaturation": {
@@ -303,11 +304,19 @@
     "maxHearts": 4,
     "muertes": 0,
     "bits": 0,
-    "bitsBanco": 1600,
-    "comida": 14,
+    "bitsBanco": 0,
+    "comida": 25,
     "comidaMax": 4,
-    "discos": 0,
-    "status": [],
+    "discos": 2,
+    "status": [
+      {
+        "key": "sucio",
+        "kind": "status",
+        "label": "Sucio",
+        "icon": "🦨",
+        "detail": "-10 INT"
+      }
+    ],
     "indicators": [
       {
         "key": "carne",
@@ -355,6 +364,15 @@
     },
     "inventory": [
       {
+        "id": "hueso_7282",
+        "nombre": "Hueso 7282",
+        "icono": "📦",
+        "tipo": "Objeto",
+        "desc": "",
+        "imagen": "",
+        "cantidad": 1
+      },
+      {
         "id": "carne",
         "nombre": "Carne",
         "icono": "🍖",
@@ -363,18 +381,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 4
-      },
-      {
-        "id": "pez_pequeno",
-        "nombre": "Pez Pequeño",
-        "icono": "🐟",
-        "tipo": "Alimento",
-        "desc": "Sacia 1 ranura de comida (tipo pescado).",
-        "imagen": "",
-        "subtipo": "Pescado",
-        "sacia": 1,
-        "cantidad": 6
+        "cantidad": 12
       },
       {
         "id": "hongo",
@@ -388,14 +395,60 @@
         "cantidad": 4
       },
       {
-        "id": "chatarra",
-        "nombre": "Chatarra",
-        "icono": "⚙️",
+        "id": "carta_hyougamon",
+        "nombre": "Carta: Hyougamon",
+        "icono": "🎴",
+        "tipo": "Carta",
+        "desc": "Carta coleccionable oficial de Hyougamon.",
+        "imagen": "https://digi-api.com/images/digimon/w/Hyougamon.png",
+        "subtipo": "Digimon",
+        "rareza": "Rara",
+        "rarezaColor": "#60a5fa",
+        "rarezaKey": "rare",
+        "rarezaBorder": "#3b82f6",
+        "cantidad": 1
+      },
+      {
+        "id": "disco_curacion",
+        "nombre": "Disco de Curación",
+        "icono": "💾",
+        "tipo": "Curación",
+        "desc": "Restaura 1 corazón de resistencia del personaje.",
+        "imagen": "",
+        "curacion": 1,
+        "cantidad": 2
+      },
+      {
+        "id": "banana",
+        "nombre": "Banana",
+        "icono": "🍌",
+        "tipo": "Alimento",
+        "desc": "Sacia 1 ranura de comida (tipo fruta).",
+        "imagen": "",
+        "subtipo": "Fruta",
+        "sacia": 1,
+        "cantidad": 2
+      },
+      {
+        "id": "alga_marina",
+        "nombre": "Alga marina",
+        "icono": "🪸",
         "tipo": "Material",
-        "desc": "Material de construcción u objeto común acumulable.",
+        "desc": "Sin descripción.",
         "imagen": "",
         "subtipo": "Otro",
-        "cantidad": 1
+        "cantidad": 10
+      },
+      {
+        "id": "pez_pequeno",
+        "nombre": "Pez Pequeño",
+        "icono": "🐟",
+        "tipo": "Alimento",
+        "desc": "Sacia 1 ranura de comida (tipo pescado).",
+        "imagen": "",
+        "subtipo": "Pescado",
+        "sacia": 1,
+        "cantidad": 7
       }
     ],
     "hasCardAlbum": false,
@@ -407,16 +460,16 @@
     },
     "cardSaleRequest": null,
     "evolutions": [],
-    "evolutionLockedDay": null,
+    "evolutionLockedDay": 34,
     "naturalEvolution": "",
     "effectLabels": {},
     "evolutionRequest": null,
     "playerNotes": "",
-    "playerNotesUpdatedAt": 1795645451973,
+    "playerNotesUpdatedAt": 0,
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-28T22:55:55.201Z",
+  "exportedAt": "2026-11-29T00:42:59.617Z",
   "partida": "Sabados",
-  "lanBaseUrl": "http://192.168.0.19:3000"
+  "lanBaseUrl": "http://192.168.100.162:3000"
 }
