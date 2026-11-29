@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "serverTime": 1795981239807,
+  "serverTime": 1795981258774,
   "saveName": "Sabados",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Sabados.png?v=1795039878048",
@@ -526,7 +526,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-29T19:40:39.773Z",
+  "exportedAt": "2026-11-29T19:40:58.747Z",
   "partida": "Sabados",
   "lanBaseUrl": "http://192.168.0.17:3000",
   "lanBaseUrls": [
