@@ -93,6 +93,7 @@
   let publishedLanBases = [];
   const NATIVE_RESIDENTS_KEY = 'digirol_player_native_residents_collapsed';
   const LAN_OVERRIDE_KEY = 'digirol_lan_base';
+  const PUBLIC_BASE_KEY = 'digirol_public_base_v1';
 
   function readStoredFlag(key) {
     try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
@@ -136,6 +137,32 @@
       else localStorage.removeItem(LAN_OVERRIDE_KEY);
     } catch (_) {}
     return base;
+  }
+
+  // La dirección de GitHub Pages se recuerda al conectar por LAN para poder
+  // volver a la copia de solo lectura aunque luego se pierda el servidor.
+  function normalizePublicBase(value) {
+    const raw = String(value || '').trim();
+    if (!/^https?:\/\//i.test(raw)) return '';
+    try {
+      const url = new URL(raw);
+      if (!url.hostname) return '';
+      url.search = '';
+      url.hash = '';
+      return url.toString().replace(/\/$/, '');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function rememberPublicBase(value) {
+    const base = normalizePublicBase(value);
+    if (!base) return;
+    try { localStorage.setItem(PUBLIC_BASE_KEY, base); } catch (_) {}
+  }
+
+  function getStoredPublicBase() {
+    try { return normalizePublicBase(localStorage.getItem(PUBLIC_BASE_KEY) || ''); } catch (_) { return ''; }
   }
 
   function buildLanBases(data) {
@@ -273,11 +300,25 @@
 
   // ---------- Arranque / errores ----------
   function staticFallbackUrl() {
-    const base = String((current && current.publicBaseUrl) || '').replace(/\/$/, '');
-    if (!base || !token || !currentJugador) return '';
+    const base = normalizePublicBase((current && current.publicBaseUrl) || getStoredPublicBase());
+    const saved = lastSavedProfile();
+    const jugador = normalizePlayerName(currentJugador || (saved && saved.jugador) || '');
+    const value = String(token || (saved && saved.token) || '').trim().toLowerCase();
+    if (!base || !jugador || !/^[a-f0-9]{16,64}$/.test(value)) return '';
     // El fragmento no se envia al servidor: trae las credenciales a la vista
     // estatica sin dejar el token en la URL ni en el historial.
-    return `${base}/#j=${encodeURIComponent(currentJugador)}&t=${encodeURIComponent(token)}`;
+    return `${base}/#j=${encodeURIComponent(jugador)}&t=${encodeURIComponent(value)}`;
+  }
+
+  function bindFallbackButton(btn, show) {
+    if (!btn) return;
+    const url = show && !STATIC_MODE ? staticFallbackUrl() : '';
+    btn.hidden = !url;
+    btn.dataset.url = url;
+    btn.onclick = url ? () => {
+      closeStream();
+      location.href = url;
+    } : null;
   }
 
   function showError(title, message) {
@@ -286,13 +327,8 @@
     $('errorScreen').hidden = false;
     $('errorTitle').textContent = title;
     $('errorMessage').textContent = message;
-    const fallbackBtn = $('staticFallbackBtn');
-    if (fallbackBtn) {
-      const url = !STATIC_MODE && title === 'Sesion pausada' ? staticFallbackUrl() : '';
-      fallbackBtn.hidden = !url;
-      fallbackBtn.dataset.url = url;
-      fallbackBtn.onclick = url ? () => { location.href = url; } : null;
-    }
+    const withFallback = !STATIC_MODE && (title === 'Sesion pausada' || title === 'Sin conexion');
+    bindFallbackButton($('staticFallbackBtn'), withFallback);
   }
 
   function hideBoot() {
@@ -306,12 +342,14 @@
     if (STATIC_MODE) {
       pill.classList.add('offline');
       pill.innerHTML = '<span class="live-dot"></span> Solo lectura';
+      bindFallbackButton($('staticBackBtn'), false);
       return;
     }
     pill.classList.toggle('offline', !online);
     pill.innerHTML = online
       ? '<span class="live-dot"></span> En Línea'
       : '<span class="live-dot"></span> Reconectando';
+    bindFallbackButton($('staticBackBtn'), !online);
   }
 
   function closeStream() {
@@ -668,6 +706,7 @@
       retryTimer = null;
     }
     $('errorScreen').hidden = true;
+    if (!STATIC_MODE && data.publicBaseUrl) rememberPublicBase(data.publicBaseUrl);
 
     const char = data.character;
     const previousChar = current && current.character ? current.character : null;

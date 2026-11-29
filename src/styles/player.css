@@ -215,16 +215,40 @@ button { font-family: inherit; }
   white-space: nowrap;
 }
 
-.login-switch-btn {
-  display: block;
-  margin: 0 0 4px auto;
-  padding: 4px 9px;
+.connection-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.connection-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
   border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.login-switch-btn {
   border: 1px solid rgba(167, 139, 250, 0.45);
   background: rgba(139, 92, 246, 0.14);
   color: #c4b5fd;
-  font-size: 0.68rem;
-  font-weight: 800;
+}
+
+.static-back-btn {
+  border: 1px solid rgba(245, 197, 66, 0.5);
+  background: rgba(245, 197, 66, 0.14);
+  color: var(--gold-soft, #f5c542);
 }
 .static-lan-config-btn {
   flex: 0 0 auto;
@@ -307,10 +331,10 @@ button { font-family: inherit; }
 
 .hero-connection {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 4px;
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -2118,7 +2142,9 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- Variantes ---------- */
 @media (max-width: 519px) {
-  .hero-connection { gap: 6px; }
+  .hero-connection { gap: 3px; }
+  .connection-line { gap: 4px; }
+  .connection-icon-btn { width: 22px; height: 20px; font-size: 0.72rem; }
   .day-pills { gap: 4px; }
   .day-pill { padding: 5px 8px; font-size: 0.64rem; letter-spacing: 0.04em; }
   .player-name { max-width: 120px; font-size: 0.62rem; }
