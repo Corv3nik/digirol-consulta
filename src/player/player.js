@@ -223,7 +223,14 @@
       const jugador = normalizePlayerName(values.get('j'));
       const value = String(values.get('t') || '').trim().toLowerCase();
       if (!jugador || !/^[a-f0-9]{16,64}$/.test(value)) return null;
-      return { jugador, token: value };
+      return {
+        jugador,
+        token: value,
+        // La vista estatica entrega su propia direccion para poder volver si
+        // el servidor LAN esta apagado o ya no tiene abierta esa partida.
+        base: normalizePublicBase(values.get('b') || ''),
+        readOnly: values.get('r') === '1',
+      };
     } catch (_) {
       return null;
     }
@@ -299,11 +306,11 @@
   }
 
   // ---------- Arranque / errores ----------
-  function staticFallbackUrl() {
-    const base = normalizePublicBase((current && current.publicBaseUrl) || getStoredPublicBase());
+  function staticFallbackUrl(jugadorValue, tokenValue, baseValue) {
+    const base = normalizePublicBase(baseValue || (current && current.publicBaseUrl) || getStoredPublicBase());
     const saved = lastSavedProfile();
-    const jugador = normalizePlayerName(currentJugador || (saved && saved.jugador) || '');
-    const value = String(token || (saved && saved.token) || '').trim().toLowerCase();
+    const jugador = normalizePlayerName(jugadorValue || currentJugador || (saved && saved.jugador) || '');
+    const value = String(tokenValue || token || (saved && saved.token) || '').trim().toLowerCase();
     if (!base || !jugador || !/^[a-f0-9]{16,64}$/.test(value)) return '';
     // El fragmento no se envia al servidor: trae las credenciales a la vista
     // estatica sin dejar el token en la URL ni en el historial.
@@ -1695,9 +1702,20 @@
       const base = staticLanBases[0];
       const jugador = currentJugador || String((data && data.jugador) || '');
       if (!base || !token || !jugador) return;
-      // Se navega al enlace unico de la LAN; las credenciales viajan en el
-      // fragmento (#), que no se envia al servidor ni queda en el historial.
-      location.href = `${base}/p/#j=${encodeURIComponent(jugador)}&t=${encodeURIComponent(token)}`;
+      const staticBase = location.href.replace(/[?#].*$/, '');
+      // Se abre el enlace unico de la LAN en otra pestaña para que la copia de
+      // solo lectura nunca se pierda si el servidor esta apagado y el navegador
+      // muestra su propio error de red. Las credenciales y la direccion de la
+      // copia estatica viajan en el fragmento (#), que no se envia al servidor.
+      // Si el servidor responde pero la mesa cambio, la LAN vuelve sola aqui.
+      const lanUrl = `${base}/p/#j=${encodeURIComponent(jugador)}&t=${encodeURIComponent(token)}`
+        + `&b=${encodeURIComponent(staticBase)}&r=1`;
+      const opened = window.open(lanUrl, '_blank');
+      if (opened) {
+        try { opened.opener = null; } catch (_) {}
+      } else {
+        location.href = lanUrl;
+      }
     };
 
     if (lanBtn) {
@@ -1903,6 +1921,15 @@
       const ok = await tryLogin(handoff.jugador, handoff.token, { silent: true });
       clearHandoff();
       if (ok) return;
+      // Un "Probar Conexion" fallido (servidor apagado o mesa cambiada) vuelve
+      // a la copia de solo lectura; nunca deja al jugador en el login de LAN.
+      if (!STATIC_MODE) {
+        const fallback = staticFallbackUrl(handoff.jugador, handoff.token, handoff.base);
+        if (fallback) {
+          location.href = fallback;
+          return;
+        }
+      }
     }
     // Enlaces legacy ?token=...: en LAN se conserva el acceso directo; en la
     // consulta estatica se completa el nombre con un perfil ya guardado.
@@ -1920,7 +1947,16 @@
       return;
     }
     const saved = lastSavedProfile();
-    if (saved && await tryLogin(saved.jugador, saved.token, { silent: true })) return;
+    if (saved) {
+      if (await tryLogin(saved.jugador, saved.token, { silent: true })) return;
+      if (!STATIC_MODE) {
+        const fallback = staticFallbackUrl(saved.jugador, saved.token);
+        if (fallback) {
+          location.href = fallback;
+          return;
+        }
+      }
+    }
     showLoginScreen();
   }
 
