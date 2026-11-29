@@ -87,7 +87,9 @@
   let lastStateAt = 0;
   let retryTimer = null;
   let inventoryFilter = 'Todos';
+  let staticLanBases = [];
   const NATIVE_RESIDENTS_KEY = 'digirol_player_native_residents_collapsed';
+  const LAN_OVERRIDE_KEY = 'digirol_lan_base';
 
   function readStoredFlag(key) {
     try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
@@ -95,6 +97,50 @@
 
   function writeStoredFlag(key, value) {
     try { localStorage.setItem(key, value ? '1' : '0'); } catch (_) {}
+  }
+
+  // La IP de la LAN puede cambiar al cambiar de Wi-Fi. El jugador puede fijarla
+  // una vez desde la bandera; se guarda en este móvil y se prueba antes que la
+  // instantánea publicada.
+  function normalizeLanBase(value) {
+    let raw = String(value || '').trim();
+    if (!raw) return '';
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) {
+      if (!/^http:\/\//i.test(raw)) return '';
+    } else {
+      raw = `http://${raw}`;
+    }
+    try {
+      const url = new URL(raw);
+      if (url.protocol !== 'http:' || !url.hostname) return '';
+      url.pathname = '';
+      url.search = '';
+      url.hash = '';
+      return url.toString().replace(/\/$/, '');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function getLanOverride() {
+    try { return normalizeLanBase(localStorage.getItem(LAN_OVERRIDE_KEY) || ''); } catch (_) { return ''; }
+  }
+
+  function setLanOverride(value) {
+    const base = normalizeLanBase(value);
+    try {
+      if (base) localStorage.setItem(LAN_OVERRIDE_KEY, base);
+      else localStorage.removeItem(LAN_OVERRIDE_KEY);
+    } catch (_) {}
+    return base;
+  }
+
+  function buildLanBases(data) {
+    const stored = getLanOverride();
+    const published = Array.isArray(data && data.lanBaseUrls)
+      ? data.lanBaseUrls
+      : [(data && data.lanBaseUrl) || ''];
+    return [...new Set([stored, ...published].map(normalizeLanBase).filter(Boolean))];
   }
 
   let shellmonNewsCollapsed = false;
@@ -1483,21 +1529,61 @@
     const day = Math.max(0, Math.trunc(num(data && data.day)));
     // La partida y el día siguen disponibles como detalle, pero el texto visible
     // en GitHub es solo el estado de la vista.
-    banner.title = `${name} · Día ${day} · instantánea del ${whenText}`;
+    banner.title = `${name} · Día ${day} · instantánea del ${whenText} · si cambias de Wi-Fi, toca ⚙️`;
     $('staticBannerText').textContent = 'Vista solo lectura';
+
+    staticLanBases = buildLanBases(data);
     const lanBtn = $('staticLanBtn');
-    const lanBase = String((data && data.lanBaseUrl) || '').replace(/\/$/, '');
+    const lanConfigBtn = $('staticLanConfigBtn');
+    const config = $('staticLanConfig');
+    const input = $('staticLanInput');
     const table = /^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$/.test(String((data && data.partida) || partida || ''))
       ? String((data && data.partida) || partida)
       : '';
+
+    const openLan = () => {
+      const base = staticLanBases[0];
+      if (!base || !token) return;
+      const tableQuery = table ? `?partida=${encodeURIComponent(table)}` : '';
+      location.href = `${base}/p/${encodeURIComponent(token)}${tableQuery}`;
+    };
+
     if (lanBtn) {
-      lanBtn.hidden = !(lanBase && token);
+      lanBtn.hidden = !(staticLanBases.length && token);
       lanBtn.dataset.partida = table;
-      lanBtn.onclick = () => {
-        const tableQuery = table ? `?partida=${encodeURIComponent(table)}` : '';
-        location.href = `${lanBase}/p/${encodeURIComponent(token)}${tableQuery}`;
+      lanBtn.dataset.bases = JSON.stringify(staticLanBases);
+      lanBtn.onclick = openLan;
+    }
+
+    if (lanConfigBtn) {
+      lanConfigBtn.hidden = !staticLanBases.length;
+      lanConfigBtn.onclick = () => {
+        if (!config) return;
+        config.hidden = !config.hidden;
+        if (!config.hidden && input) {
+          input.value = getLanOverride() || staticLanBases[0] || '';
+          input.focus();
+        }
       };
     }
+
+    const saveBtn = $('staticLanSaveBtn');
+    if (saveBtn && input) {
+      saveBtn.onclick = () => {
+        const base = setLanOverride(input.value);
+        if (!base) {
+          alert('Escribe una dirección válida, por ejemplo http://192.168.0.25:3000');
+          return;
+        }
+        staticLanBases = [base, ...staticLanBases.filter((entry) => entry !== base)];
+        if (lanBtn) lanBtn.dataset.bases = JSON.stringify(staticLanBases);
+        if (config) config.hidden = true;
+      };
+    }
+
+    const cancelBtn = $('staticLanCancelBtn');
+    if (cancelBtn && config) cancelBtn.onclick = () => { config.hidden = true; };
+
     banner.hidden = false;
   }
 

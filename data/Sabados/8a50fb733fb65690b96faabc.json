@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "serverTime": 1795924119841,
+  "serverTime": 1795981239807,
   "saveName": "Sabados",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Sabados.png?v=1795039878048",
@@ -354,12 +354,13 @@
     },
     "inventory": [
       {
-        "id": "hueso_7282",
-        "nombre": "Hueso 7282",
-        "icono": "📦",
-        "tipo": "Objeto",
-        "desc": "",
+        "id": "hueso",
+        "nombre": "Hueso",
+        "icono": "🦴",
+        "tipo": "Material",
+        "desc": "Hueso para sembrar",
         "imagen": "",
+        "subtipo": "Otro",
         "cantidad": 1
       },
       {
@@ -525,7 +526,10 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-29T03:48:39.810Z",
+  "exportedAt": "2026-11-29T19:40:39.773Z",
   "partida": "Sabados",
-  "lanBaseUrl": "http://192.168.100.162:3000"
+  "lanBaseUrl": "http://192.168.0.17:3000",
+  "lanBaseUrls": [
+    "http://192.168.0.17:3000"
+  ]
 }

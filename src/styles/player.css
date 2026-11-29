@@ -96,6 +96,7 @@ button { font-family: inherit; }
   padding: 12px 20px;
   cursor: pointer;
 }
+.btn-secondary.small { padding: 8px 14px; font-size: 0.78rem; }
 .btn-secondary:active { transform: translateY(1px); }
 
 /* ---------- Layout ---------- */
@@ -108,6 +109,7 @@ button { font-family: inherit; }
 .static-banner {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 14px;
   background: rgba(245, 197, 66, 0.12);
@@ -132,6 +134,40 @@ button { font-family: inherit; }
   font-weight: 800;
   white-space: nowrap;
 }
+
+.static-lan-config-btn {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  background: rgba(245, 197, 66, 0.12);
+  color: var(--gold-soft, #f5c542);
+  font-size: 0.8rem;
+}
+
+.static-lan-config {
+  flex: 1 0 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(245, 197, 66, 0.3);
+}
+
+.static-lan-config label { font-size: 0.72rem; opacity: 0.85; }
+.static-lan-config input {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid rgba(245, 197, 66, 0.4);
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  padding: 9px 10px;
+  font-size: 0.82rem;
+}
+.static-lan-config-actions { display: flex; gap: 8px; }
+.static-lan-config p { margin: 0; font-size: 0.68rem; line-height: 1.4; opacity: 0.78; }
 
 .hero {
   position: relative;

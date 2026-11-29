@@ -1,0 +1,131 @@
+{
+  "colmillo_de_garurumon_9002": {
+    "id": "colmillo_de_garurumon_9002",
+    "nombre": "Colmillo de Garurumon",
+    "icono": "🦷",
+    "tipo": "Evolucion",
+    "acumulable": true,
+    "desc": "Desbloquea permanentemente la evolución a Garurumon.",
+    "subtipo": "Evolucion",
+    "evolucionTarget": "Garurumon"
+  },
+  "carta_great_king_sukamon": {
+    "id": "carta_great_king_sukamon",
+    "nombre": "Carta: Great King Sukamon",
+    "icono": "🎴",
+    "tipo": "Carta",
+    "acumulable": true,
+    "desc": "Carta coleccionable oficial de Great King Sukamon.",
+    "digimon": "Great King Sukamon",
+    "rareza": "Legendaria",
+    "rarezaKey": "legendary",
+    "rarezaColor": "#facc15",
+    "rarezaBorder": "#eab308",
+    "imagen": "https://digi-api.com/images/digimon/w/Great_King_Sukamon.png"
+  },
+  "carta_bio_thunderbirmon": {
+    "id": "carta_bio_thunderbirmon",
+    "nombre": "Carta: Bio Thunderbirmon",
+    "icono": "🎴",
+    "tipo": "Carta",
+    "acumulable": true,
+    "desc": "Carta coleccionable oficial de Bio Thunderbirmon.",
+    "digimon": "Bio Thunderbirmon",
+    "rareza": "Rara",
+    "rarezaKey": "rare",
+    "rarezaColor": "#60a5fa",
+    "rarezaBorder": "#3b82f6",
+    "imagen": "https://digi-api.com/images/digimon/w/Bio_Thunderbirmon.png"
+  },
+  "hielo_4856": {
+    "id": "hielo_4856",
+    "nombre": "Hielo",
+    "icono": "🧊",
+    "tipo": "Material",
+    "acumulable": true,
+    "desc": "Sirve para refrescar. Se conserva.",
+    "subtipo": "Otro"
+  },
+  "ostra_0732": {
+    "id": "ostra_0732",
+    "nombre": "Ostra",
+    "icono": "🦪",
+    "tipo": "Material",
+    "acumulable": true,
+    "desc": "Obtenido del fondo del mar.",
+    "subtipo": "Otro"
+  },
+  "paella_1831": {
+    "id": "paella_1831",
+    "nombre": "Paella",
+    "icono": "🥘",
+    "tipo": "Alimento",
+    "acumulable": true,
+    "desc": "Comida para compartir. Sacía 1 a dos jugadores.",
+    "subtipo": "Pescado",
+    "sacia": 1
+  },
+  "tacho_de_basura_2540": {
+    "id": "tacho_de_basura_2540",
+    "nombre": "Tacho de basura",
+    "icono": "❔",
+    "tipo": "General",
+    "acumulable": true,
+    "desc": "Contenedor para arrojar basura.",
+    "subtipo": "Otro"
+  },
+  "escama_de_seadramon_3888": {
+    "id": "escama_de_seadramon_3888",
+    "nombre": "Escama de Seadramon",
+    "icono": "🧬",
+    "tipo": "Evolucion",
+    "acumulable": true,
+    "desc": "Desbloquea permanentemente la evolución a Seadramon.",
+    "subtipo": "Evolucion",
+    "evolucionTarget": "Seadramon"
+  },
+  "digitama_valor_0762": {
+    "id": "digitama_valor_0762",
+    "nombre": "Digitama Valor",
+    "icono": "🧬",
+    "tipo": "Evolucion",
+    "acumulable": true,
+    "desc": "Desbloquea permanentemente la evolución a Fladramon.",
+    "subtipo": "Evolucion",
+    "evolucionTarget": "Fladramon"
+  },
+  "casco_de_centalmon_rqjcovc": {
+    "id": "casco_de_centalmon_rqjcovc",
+    "nombre": "Casco de Centalmon",
+    "icono": "🧬",
+    "tipo": "Evolucion",
+    "acumulable": true,
+    "desc": "Desbloquea permanentemente la evolución a Centalmon.",
+    "subtipo": "Evolucion",
+    "evolucionTarget": "Centalmon"
+  },
+  "lapiz_9738": {
+    "id": "lapiz_9738",
+    "nombre": "Lapiz",
+    "icono": "✏️",
+    "tipo": "General",
+    "acumulable": true,
+    "desc": "Objeto para escribir o dibujar",
+    "subtipo": "Otro"
+  },
+  "carta_hyougamon": {
+    "id": "carta_hyougamon",
+    "nombre": "Carta: Hyougamon",
+    "icono": "🎴",
+    "tipo": "Carta",
+    "subtipo": "Digimon",
+    "digimon": "Hyougamon",
+    "acumulable": true,
+    "desc": "Carta coleccionable oficial de Hyougamon.",
+    "imagen": "https://digi-api.com/images/digimon/w/Hyougamon.png",
+    "rareza": "Rara",
+    "rarezaKey": "rare",
+    "rarezaColor": "#60a5fa",
+    "rarezaBorder": "#3b82f6"
+  }
+}
