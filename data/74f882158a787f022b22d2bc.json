@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "serverTime": 1795912979716,
+  "serverTime": 1795924119856,
   "saveName": "Viernes",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Viernes.png?v=1795218366555",
@@ -505,7 +505,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-29T00:42:59.617Z",
+  "exportedAt": "2026-11-29T03:48:39.810Z",
   "partida": "Viernes",
   "lanBaseUrl": "http://192.168.100.162:3000"
 }

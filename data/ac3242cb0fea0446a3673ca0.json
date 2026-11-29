@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "serverTime": 1795912979696,
+  "serverTime": 1795924119839,
   "saveName": "Sabados",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Sabados.png?v=1795039878048",
-  "day": 35,
-  "isDayTime": true,
-  "prosperity": 17,
+  "day": 40,
+  "isDayTime": false,
+  "prosperity": 18,
   "prosperityDigimons": [
     {
       "name": "Shellmon",
@@ -30,6 +30,12 @@
       "name": "Betamon",
       "benefit": "🛍️ Habilita la tienda básica",
       "image": "https://digi-api.com/images/digimon/w/Betamon.png",
+      "daysLeft": 0
+    },
+    {
+      "name": "Patamon",
+      "benefit": "🏬 Aumenta el nivel de la tienda",
+      "image": "https://digi-api.com/images/digimon/w/Patamon.png",
       "daysLeft": 0
     },
     {
@@ -84,7 +90,7 @@
       "name": "Drimogemon",
       "benefit": "⛏️ Habilita acceso a la mina",
       "image": "https://digi-api.com/images/digimon/w/Drimogemon.png",
-      "daysLeft": 10
+      "daysLeft": 5
     },
     {
       "name": "Elecmon",
@@ -137,30 +143,30 @@
       "label": "Entorno",
       "icon": "🌳",
       "color": "#22c55e",
-      "value": 4,
+      "value": 5,
       "max": 10,
       "contribution": 4,
-      "adjustment": 0
+      "adjustment": 1
     },
     {
       "key": "limpieza",
       "label": "Limpieza",
       "icon": "🧹",
       "color": "#a78bfa",
-      "value": 1,
+      "value": 4,
       "max": 10,
       "contribution": 1,
-      "adjustment": 0
+      "adjustment": 3
     },
     {
       "key": "seguridad",
       "label": "Seguridad",
       "icon": "🛡️",
       "color": "#ef4444",
-      "value": 3,
+      "value": 4,
       "max": 10,
       "contribution": 3,
-      "adjustment": 0
+      "adjustment": 1
     },
     {
       "key": "ocio",
@@ -269,30 +275,30 @@
     "image": "https://digi-api.com/images/digimon/w/Angemon.png",
     "stats": {
       "salud": 140,
-      "espiritu": 25,
+      "espiritu": 35,
       "fuerza": 51,
       "defensa": 65,
-      "velocidad": 49,
-      "inteligencia": 61
+      "velocidad": 51,
+      "inteligencia": 64
     },
     "statsBonus": {
-      "fuerza": 2,
-      "defensa": 2,
-      "velocidad": 2,
-      "inteligencia": 2
+      "fuerza": 3,
+      "defensa": 3,
+      "velocidad": 3,
+      "inteligencia": 3
     },
     "statsBonusParts": {
       "fuerza": [
-        2
+        3
       ],
       "defensa": [
-        2
+        3
       ],
       "velocidad": [
-        2
+        3
       ],
       "inteligencia": [
-        2
+        3
       ]
     },
     "statSaturation": {
@@ -302,9 +308,9 @@
     "hearts": 4,
     "maxHearts": 4,
     "muertes": 0,
-    "bits": 0,
-    "bitsBanco": 1600,
-    "comida": 14,
+    "bits": 100,
+    "bitsBanco": 1900,
+    "comida": 24,
     "comidaMax": 4,
     "discos": 0,
     "status": [],
@@ -325,9 +331,9 @@
         "icon": "🍄"
       },
       {
-        "key": "manzana",
-        "label": "Manzana",
-        "icon": "🍎"
+        "key": "guante",
+        "label": "Entrenamiento",
+        "icon": "🥊"
       },
       {
         "key": "caca",
@@ -342,13 +348,13 @@
     ],
     "needs": {
       "food": {
-        "satiated": 4,
+        "satiated": 3,
         "required": 4
       },
       "caca": true,
       "sueno": true,
       "training": {
-        "guante": false,
+        "guante": true,
         "escudo": false,
         "espadas": false
       }
@@ -363,7 +369,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 4
+        "cantidad": 11
       },
       {
         "id": "pez_pequeno",
@@ -374,7 +380,7 @@
         "imagen": "",
         "subtipo": "Pescado",
         "sacia": 1,
-        "cantidad": 6
+        "cantidad": 9
       },
       {
         "id": "hongo",
@@ -395,20 +401,85 @@
         "desc": "Material de construcción u objeto común acumulable.",
         "imagen": "",
         "subtipo": "Otro",
-        "cantidad": 1
+        "cantidad": 2
       }
     ],
     "hasCardAlbum": false,
     "cardsAlbum": [],
     "cardMarket": {
-      "active": false,
-      "day": 35,
-      "requests": []
+      "active": true,
+      "day": 40,
+      "requests": [
+        {
+          "npc": "Patamon",
+          "npcName": "Patamon",
+          "icon": "🕊️",
+          "itemId": "carta_sukamon",
+          "name": "Sukamon",
+          "cardName": "Carta: Sukamon",
+          "imagen": "https://digi-api.com/images/digimon/w/Sukamon.png",
+          "rarezaKey": "common",
+          "rareza": "Común",
+          "rarezaColor": "#94a3b8",
+          "rarezaBorder": "#64748b",
+          "price": 100,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Piyomon",
+          "npcName": "Piyomon",
+          "icon": "🔥",
+          "itemId": "carta_palmon",
+          "name": "Palmon",
+          "cardName": "Carta: Palmon",
+          "imagen": "https://digi-api.com/images/digimon/w/Palmon.png",
+          "rarezaKey": "uncommon",
+          "rareza": "Poco común",
+          "rarezaColor": "#4ade80",
+          "rarezaBorder": "#22c55e",
+          "price": 200,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Unimon",
+          "npcName": "Unimon",
+          "icon": "🦄",
+          "itemId": "carta_kodokugumon_child",
+          "name": "Kodokugumon Child",
+          "cardName": "Carta: Kodokugumon Child",
+          "imagen": "https://digi-api.com/images/digimon/w/Kodokugumon_Child.png",
+          "rarezaKey": "uncommon",
+          "rareza": "Poco común",
+          "rarezaColor": "#4ade80",
+          "rarezaBorder": "#22c55e",
+          "price": 200,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Monochromon",
+          "npcName": "Monochromon",
+          "icon": "🦕",
+          "itemId": "carta_bakemon",
+          "name": "Bakemon",
+          "cardName": "Carta: Bakemon",
+          "imagen": "https://digi-api.com/images/digimon/w/Bakemon.png",
+          "rarezaKey": "common",
+          "rareza": "Común",
+          "rarezaColor": "#94a3b8",
+          "rarezaBorder": "#64748b",
+          "price": 100,
+          "sold": false,
+          "pending": false
+        }
+      ]
     },
     "cardSaleRequest": null,
     "evolutions": [],
-    "evolutionLockedDay": null,
-    "naturalEvolution": "",
+    "evolutionLockedDay": 40,
+    "naturalEvolution": "Angemon",
     "effectLabels": {},
     "evolutionRequest": null,
     "playerNotes": "",
@@ -416,7 +487,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-29T00:42:59.617Z",
+  "exportedAt": "2026-11-29T03:48:39.810Z",
   "partida": "Sabados",
   "lanBaseUrl": "http://192.168.100.162:3000"
 }

@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "serverTime": 1795912979704,
+  "serverTime": 1795924119844,
   "saveName": "Sabados",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Sabados.png?v=1795039878048",
-  "day": 35,
-  "isDayTime": true,
-  "prosperity": 17,
+  "day": 40,
+  "isDayTime": false,
+  "prosperity": 18,
   "prosperityDigimons": [
     {
       "name": "Shellmon",
@@ -30,6 +30,12 @@
       "name": "Betamon",
       "benefit": "🛍️ Habilita la tienda básica",
       "image": "https://digi-api.com/images/digimon/w/Betamon.png",
+      "daysLeft": 0
+    },
+    {
+      "name": "Patamon",
+      "benefit": "🏬 Aumenta el nivel de la tienda",
+      "image": "https://digi-api.com/images/digimon/w/Patamon.png",
       "daysLeft": 0
     },
     {
@@ -84,7 +90,7 @@
       "name": "Drimogemon",
       "benefit": "⛏️ Habilita acceso a la mina",
       "image": "https://digi-api.com/images/digimon/w/Drimogemon.png",
-      "daysLeft": 10
+      "daysLeft": 5
     },
     {
       "name": "Elecmon",
@@ -137,30 +143,30 @@
       "label": "Entorno",
       "icon": "🌳",
       "color": "#22c55e",
-      "value": 4,
+      "value": 5,
       "max": 10,
       "contribution": 4,
-      "adjustment": 0
+      "adjustment": 1
     },
     {
       "key": "limpieza",
       "label": "Limpieza",
       "icon": "🧹",
       "color": "#a78bfa",
-      "value": 1,
+      "value": 4,
       "max": 10,
       "contribution": 1,
-      "adjustment": 0
+      "adjustment": 3
     },
     {
       "key": "seguridad",
       "label": "Seguridad",
       "icon": "🛡️",
       "color": "#ef4444",
-      "value": 3,
+      "value": 4,
       "max": 10,
       "contribution": 3,
-      "adjustment": 0
+      "adjustment": 1
     },
     {
       "key": "ocio",
@@ -268,31 +274,31 @@
     "tipo": "Vacuna",
     "image": "https://digi-api.com/images/digimon/w/Bearmon.png",
     "stats": {
-      "salud": 90,
-      "espiritu": 10,
-      "fuerza": 33,
-      "defensa": 30,
-      "velocidad": 33,
-      "inteligencia": 22
+      "salud": 93,
+      "espiritu": 20,
+      "fuerza": 40,
+      "defensa": 39,
+      "velocidad": 40,
+      "inteligencia": 34
     },
     "statsBonus": {
-      "fuerza": 1,
-      "defensa": 1,
-      "velocidad": 1,
-      "inteligencia": 1
+      "fuerza": 2,
+      "defensa": 2,
+      "velocidad": 2,
+      "inteligencia": 2
     },
     "statsBonusParts": {
       "fuerza": [
-        1
+        2
       ],
       "defensa": [
-        1
+        2
       ],
       "velocidad": [
-        1
+        2
       ],
       "inteligencia": [
-        1
+        2
       ]
     },
     "statSaturation": {
@@ -304,7 +310,7 @@
     "muertes": 0,
     "bits": 0,
     "bitsBanco": 0,
-    "comida": 12,
+    "comida": 26,
     "comidaMax": 3,
     "discos": 0,
     "status": [],
@@ -330,16 +336,6 @@
         "icon": "🥊"
       },
       {
-        "key": "escudo",
-        "label": "Defensa",
-        "icon": "🛡️"
-      },
-      {
-        "key": "espadas",
-        "label": "Combate",
-        "icon": "⚔️"
-      },
-      {
         "key": "caca",
         "label": "Caca",
         "icon": "💩"
@@ -359,8 +355,8 @@
       "sueno": true,
       "training": {
         "guante": true,
-        "escudo": true,
-        "espadas": true
+        "escudo": false,
+        "espadas": false
       }
     },
     "inventory": [
@@ -373,7 +369,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 8
+        "cantidad": 18
       },
       {
         "id": "planta_lluvia",
@@ -393,15 +389,80 @@
         "imagen": "",
         "subtipo": "Pescado",
         "sacia": 1,
-        "cantidad": 4
+        "cantidad": 8
       }
     ],
     "hasCardAlbum": false,
     "cardsAlbum": [],
     "cardMarket": {
-      "active": false,
-      "day": 35,
-      "requests": []
+      "active": true,
+      "day": 40,
+      "requests": [
+        {
+          "npc": "Patamon",
+          "npcName": "Patamon",
+          "icon": "🕊️",
+          "itemId": "carta_sukamon",
+          "name": "Sukamon",
+          "cardName": "Carta: Sukamon",
+          "imagen": "https://digi-api.com/images/digimon/w/Sukamon.png",
+          "rarezaKey": "common",
+          "rareza": "Común",
+          "rarezaColor": "#94a3b8",
+          "rarezaBorder": "#64748b",
+          "price": 100,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Piyomon",
+          "npcName": "Piyomon",
+          "icon": "🔥",
+          "itemId": "carta_palmon",
+          "name": "Palmon",
+          "cardName": "Carta: Palmon",
+          "imagen": "https://digi-api.com/images/digimon/w/Palmon.png",
+          "rarezaKey": "uncommon",
+          "rareza": "Poco común",
+          "rarezaColor": "#4ade80",
+          "rarezaBorder": "#22c55e",
+          "price": 200,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Unimon",
+          "npcName": "Unimon",
+          "icon": "🦄",
+          "itemId": "carta_kodokugumon_child",
+          "name": "Kodokugumon Child",
+          "cardName": "Carta: Kodokugumon Child",
+          "imagen": "https://digi-api.com/images/digimon/w/Kodokugumon_Child.png",
+          "rarezaKey": "uncommon",
+          "rareza": "Poco común",
+          "rarezaColor": "#4ade80",
+          "rarezaBorder": "#22c55e",
+          "price": 200,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Monochromon",
+          "npcName": "Monochromon",
+          "icon": "🦕",
+          "itemId": "carta_bakemon",
+          "name": "Bakemon",
+          "cardName": "Carta: Bakemon",
+          "imagen": "https://digi-api.com/images/digimon/w/Bakemon.png",
+          "rarezaKey": "common",
+          "rareza": "Común",
+          "rarezaColor": "#94a3b8",
+          "rarezaBorder": "#64748b",
+          "price": 100,
+          "sold": false,
+          "pending": false
+        }
+      ]
     },
     "cardSaleRequest": null,
     "evolutions": [
@@ -420,11 +481,161 @@
         },
         "unlockedByItem": true,
         "itemPhaseReady": true,
-        "canRequest": false
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "4a2f4ee8ca94ccdfd070",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 35,
+          "defensa": 30,
+          "velocidad": 40,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "50e4af49c93128e1fe31",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "27729c49641342c1cb0a",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "cd5ca9c751322f80d4df",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "fe07bb225c6fb426bdb8",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "c144212264f2e624ed8d",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "a4639027cd5236a86430",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "d4d78c872e102ab92126",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "d54f222d2d7bba3b2f4a",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 35,
+          "inteligencia": 30
+        },
+        "canRequest": true
+      },
+      {
+        "state": "unknown",
+        "name": null,
+        "key": "c59a10c8d885a50390b6",
+        "fase": "",
+        "tipo": "",
+        "image": "",
+        "reqs": {
+          "fuerza": 40,
+          "defensa": 35,
+          "velocidad": 30,
+          "inteligencia": 25
+        },
+        "canRequest": true
       }
     ],
     "evolutionLockedDay": 31,
-    "naturalEvolution": "",
+    "naturalEvolution": "Gryzmon",
     "effectLabels": {},
     "evolutionRequest": null,
     "playerNotes": "",
@@ -432,7 +643,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-29T00:42:59.617Z",
+  "exportedAt": "2026-11-29T03:48:39.810Z",
   "partida": "Sabados",
   "lanBaseUrl": "http://192.168.100.162:3000"
 }

@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "serverTime": 1795912979703,
+  "serverTime": 1795924119841,
   "saveName": "Sabados",
   "publicBaseUrl": "https://Corv3nik.github.io/digirol-consulta/",
   "mapImage": "mapas/Sabados.png?v=1795039878048",
-  "day": 35,
-  "isDayTime": true,
-  "prosperity": 17,
+  "day": 40,
+  "isDayTime": false,
+  "prosperity": 18,
   "prosperityDigimons": [
     {
       "name": "Shellmon",
@@ -30,6 +30,12 @@
       "name": "Betamon",
       "benefit": "🛍️ Habilita la tienda básica",
       "image": "https://digi-api.com/images/digimon/w/Betamon.png",
+      "daysLeft": 0
+    },
+    {
+      "name": "Patamon",
+      "benefit": "🏬 Aumenta el nivel de la tienda",
+      "image": "https://digi-api.com/images/digimon/w/Patamon.png",
       "daysLeft": 0
     },
     {
@@ -84,7 +90,7 @@
       "name": "Drimogemon",
       "benefit": "⛏️ Habilita acceso a la mina",
       "image": "https://digi-api.com/images/digimon/w/Drimogemon.png",
-      "daysLeft": 10
+      "daysLeft": 5
     },
     {
       "name": "Elecmon",
@@ -137,30 +143,30 @@
       "label": "Entorno",
       "icon": "🌳",
       "color": "#22c55e",
-      "value": 4,
+      "value": 5,
       "max": 10,
       "contribution": 4,
-      "adjustment": 0
+      "adjustment": 1
     },
     {
       "key": "limpieza",
       "label": "Limpieza",
       "icon": "🧹",
       "color": "#a78bfa",
-      "value": 1,
+      "value": 4,
       "max": 10,
       "contribution": 1,
-      "adjustment": 0
+      "adjustment": 3
     },
     {
       "key": "seguridad",
       "label": "Seguridad",
       "icon": "🛡️",
       "color": "#ef4444",
-      "value": 3,
+      "value": 4,
       "max": 10,
       "contribution": 3,
-      "adjustment": 0
+      "adjustment": 1
     },
     {
       "key": "ocio",
@@ -263,37 +269,36 @@
     "nombre": "Ian Franco",
     "edad": "12",
     "emblema": "Sinceridad",
-    "digimon": "Rukamon",
+    "digimon": "Gesomon",
     "fase": "Campeón",
-    "tipo": "Vacuna",
-    "image": "https://digi-api.com/images/digimon/w/Rukamon.png",
+    "tipo": "Virus",
+    "image": "https://digi-api.com/images/digimon/w/Gesomon.png",
     "stats": {
       "salud": 135,
-      "espiritu": 15,
-      "fuerza": 50,
+      "espiritu": 25,
+      "fuerza": 51,
       "defensa": 61,
       "velocidad": 52,
       "inteligencia": 54
     },
     "statsBonus": {
-      "fuerza": 1,
-      "defensa": 1,
-      "velocidad": 1,
-      "inteligencia": -9
+      "fuerza": 2,
+      "defensa": 2,
+      "velocidad": 2,
+      "inteligencia": 2
     },
     "statsBonusParts": {
       "fuerza": [
-        1
+        2
       ],
       "defensa": [
-        1
+        2
       ],
       "velocidad": [
-        1
+        2
       ],
       "inteligencia": [
-        1,
-        -10
+        2
       ]
     },
     "statSaturation": {
@@ -303,18 +308,18 @@
     "hearts": 4,
     "maxHearts": 4,
     "muertes": 0,
-    "bits": 0,
+    "bits": 100,
     "bitsBanco": 0,
-    "comida": 25,
+    "comida": 39,
     "comidaMax": 4,
-    "discos": 2,
+    "discos": 3,
     "status": [
       {
-        "key": "sucio",
+        "key": "enfermo",
         "kind": "status",
-        "label": "Sucio",
-        "icon": "🦨",
-        "detail": "-10 INT"
+        "label": "Enfermo",
+        "icon": "🤒",
+        "detail": ""
       }
     ],
     "indicators": [
@@ -329,21 +334,6 @@
         "icon": "🐟"
       },
       {
-        "key": "hongo",
-        "label": "Hongo",
-        "icon": "🍄"
-      },
-      {
-        "key": "manzana",
-        "label": "Manzana",
-        "icon": "🍎"
-      },
-      {
-        "key": "caca",
-        "label": "Caca",
-        "icon": "💩"
-      },
-      {
         "key": "sueno",
         "label": "Sueno",
         "icon": "💤"
@@ -351,10 +341,10 @@
     ],
     "needs": {
       "food": {
-        "satiated": 4,
+        "satiated": 2,
         "required": 4
       },
-      "caca": true,
+      "caca": false,
       "sueno": true,
       "training": {
         "guante": false,
@@ -381,7 +371,7 @@
         "imagen": "",
         "subtipo": "Carne",
         "sacia": 1,
-        "cantidad": 12
+        "cantidad": 21
       },
       {
         "id": "hongo",
@@ -392,7 +382,7 @@
         "imagen": "",
         "subtipo": "Vegetal",
         "sacia": 1,
-        "cantidad": 4
+        "cantidad": 5
       },
       {
         "id": "carta_hyougamon",
@@ -416,7 +406,7 @@
         "desc": "Restaura 1 corazón de resistencia del personaje.",
         "imagen": "",
         "curacion": 1,
-        "cantidad": 2
+        "cantidad": 3
       },
       {
         "id": "banana",
@@ -430,14 +420,15 @@
         "cantidad": 2
       },
       {
-        "id": "alga_marina",
-        "nombre": "Alga marina",
-        "icono": "🪸",
-        "tipo": "Material",
-        "desc": "Sin descripción.",
+        "id": "hongo_feliz",
+        "nombre": "Hongo Feliz",
+        "icono": "🍄✨",
+        "tipo": "Alimento",
+        "desc": "Sacia 3 ranuras de comida. Riesgo descriptivo de causar enfermedad.",
         "imagen": "",
-        "subtipo": "Otro",
-        "cantidad": 10
+        "subtipo": "Vegetal",
+        "sacia": 3,
+        "cantidad": 1
       },
       {
         "id": "pez_pequeno",
@@ -448,19 +439,84 @@
         "imagen": "",
         "subtipo": "Pescado",
         "sacia": 1,
-        "cantidad": 7
+        "cantidad": 10
       }
     ],
     "hasCardAlbum": false,
     "cardsAlbum": [],
     "cardMarket": {
-      "active": false,
-      "day": 35,
-      "requests": []
+      "active": true,
+      "day": 40,
+      "requests": [
+        {
+          "npc": "Patamon",
+          "npcName": "Patamon",
+          "icon": "🕊️",
+          "itemId": "carta_sukamon",
+          "name": "Sukamon",
+          "cardName": "Carta: Sukamon",
+          "imagen": "https://digi-api.com/images/digimon/w/Sukamon.png",
+          "rarezaKey": "common",
+          "rareza": "Común",
+          "rarezaColor": "#94a3b8",
+          "rarezaBorder": "#64748b",
+          "price": 100,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Piyomon",
+          "npcName": "Piyomon",
+          "icon": "🔥",
+          "itemId": "carta_palmon",
+          "name": "Palmon",
+          "cardName": "Carta: Palmon",
+          "imagen": "https://digi-api.com/images/digimon/w/Palmon.png",
+          "rarezaKey": "uncommon",
+          "rareza": "Poco común",
+          "rarezaColor": "#4ade80",
+          "rarezaBorder": "#22c55e",
+          "price": 200,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Unimon",
+          "npcName": "Unimon",
+          "icon": "🦄",
+          "itemId": "carta_kodokugumon_child",
+          "name": "Kodokugumon Child",
+          "cardName": "Carta: Kodokugumon Child",
+          "imagen": "https://digi-api.com/images/digimon/w/Kodokugumon_Child.png",
+          "rarezaKey": "uncommon",
+          "rareza": "Poco común",
+          "rarezaColor": "#4ade80",
+          "rarezaBorder": "#22c55e",
+          "price": 200,
+          "sold": false,
+          "pending": false
+        },
+        {
+          "npc": "Monochromon",
+          "npcName": "Monochromon",
+          "icon": "🦕",
+          "itemId": "carta_bakemon",
+          "name": "Bakemon",
+          "cardName": "Carta: Bakemon",
+          "imagen": "https://digi-api.com/images/digimon/w/Bakemon.png",
+          "rarezaKey": "common",
+          "rareza": "Común",
+          "rarezaColor": "#94a3b8",
+          "rarezaBorder": "#64748b",
+          "price": 100,
+          "sold": false,
+          "pending": false
+        }
+      ]
     },
     "cardSaleRequest": null,
     "evolutions": [],
-    "evolutionLockedDay": 34,
+    "evolutionLockedDay": 37,
     "naturalEvolution": "",
     "effectLabels": {},
     "evolutionRequest": null,
@@ -469,7 +525,7 @@
     "bankActive": true
   },
   "static": true,
-  "exportedAt": "2026-11-29T00:42:59.617Z",
+  "exportedAt": "2026-11-29T03:48:39.810Z",
   "partida": "Sabados",
   "lanBaseUrl": "http://192.168.100.162:3000"
 }
