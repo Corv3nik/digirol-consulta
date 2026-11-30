@@ -34,7 +34,14 @@
   };
   function emblemImageUrl(name) {
     const file = EMBLEM_IMAGES[name];
-    return file ? `Image/${encodeURIComponent(file)}` : '';
+    if (!file) return '';
+    // La URL se inyecta en una variable CSS: los navegadores la resuelven
+    // respecto de la hoja de estilos (/src/styles/), no del documento. Se
+    // convierte a absoluta contra document.baseURI para que sirva igual en LAN
+    // (con <base href="/">) y en GitHub Pages (subcarpeta /digirol-consulta/).
+    const relative = `Image/${encodeURIComponent(file)}`;
+    try { return new URL(relative, document.baseURI).href; }
+    catch (_) { return relative; }
   }
   const TYPE_ICONS = {
     'Datos': '💾', 'Data': '💾',
@@ -1500,7 +1507,7 @@
           : 'Vender';
         const sellDisabled = !cardRequest || cardRequest.sold || salePendingHere || saleBlocked || owned <= 0 || !char.hasCardAlbum;
         const merchantNote = cardRequest
-          ? '<span class="prosperity-merchant-note">🃏 Busca cartas para comprar · tienda nivel 5</span>'
+          ? '<span class="prosperity-merchant-note">🃏 Busca cartas para comprar</span>'
           : '';
         const cardMarketHtml = cardRequest ? `
           <div class="prosperity-card-market${salePendingHere ? ' is-pending' : ''}" data-market-npc="${esc(cardRequest.npc)}" style="--card-rarity:${esc(cardRequest.rarezaColor || '#64748b')};">

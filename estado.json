@@ -2,11 +2,11 @@
   "ok": true,
   "saveName": "Sabados",
   "day": 40,
-  "exportedAt": "2026-11-29T23:19:39.414Z",
+  "exportedAt": "2026-11-30T02:25:41.561Z",
   "mapFile": "Sabados.png",
-  "lanBaseUrl": "http://192.168.0.17:3000",
+  "lanBaseUrl": "http://192.168.0.23:3000",
   "lanBaseUrls": [
-    "http://192.168.0.17:3000"
+    "http://192.168.0.23:3000"
   ],
   "playerCount": 4,
   "tables": [
@@ -14,25 +14,25 @@
       "name": "Martes",
       "day": 47,
       "playerCount": 4,
-      "exportedAt": "2026-11-29T23:19:39.414Z"
+      "exportedAt": "2026-11-30T02:25:41.561Z"
     },
     {
       "name": "Prueba",
       "day": 73,
       "playerCount": 1,
-      "exportedAt": "2026-11-29T23:19:39.414Z"
+      "exportedAt": "2026-11-30T02:25:41.561Z"
     },
     {
       "name": "Sabados",
       "day": 40,
       "playerCount": 4,
-      "exportedAt": "2026-11-29T23:19:39.414Z"
+      "exportedAt": "2026-11-30T02:25:41.561Z"
     },
     {
       "name": "Viernes",
       "day": 55,
       "playerCount": 4,
-      "exportedAt": "2026-11-29T23:19:39.414Z"
+      "exportedAt": "2026-11-30T02:25:41.561Z"
     }
   ]
 }
