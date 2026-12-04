@@ -147,5 +147,23 @@
     "desc": "Hecho de variedad de alimentos (otorga buffs +5 y +5)",
     "subtipo": "Otro",
     "sacia": 2
+  },
+  "hilo__seda_6060": {
+    "id": "hilo__seda_6060",
+    "nombre": "Hilo / Seda",
+    "icono": "🧵",
+    "tipo": "Material",
+    "acumulable": true,
+    "desc": "Material para hilar",
+    "subtipo": "Otro"
+  },
+  "lienzo_2455": {
+    "id": "lienzo_2455",
+    "nombre": "Lienzo",
+    "icono": "🖼️",
+    "tipo": "General",
+    "acumulable": true,
+    "desc": "Tejido para pintar o dibujar",
+    "subtipo": "Otro"
   }
 }
