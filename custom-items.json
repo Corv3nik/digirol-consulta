@@ -127,5 +127,25 @@
     "rarezaKey": "rare",
     "rarezaColor": "#60a5fa",
     "rarezaBorder": "#3b82f6"
+  },
+  "bebida_alcoholica_venenosa_0944": {
+    "id": "bebida_alcoholica_venenosa_0944",
+    "nombre": "Bebida alcoholica venenosa",
+    "icono": "🍾",
+    "tipo": "Alimento",
+    "acumulable": true,
+    "desc": "Bebida alcoholica que puede envenenar",
+    "subtipo": "Alcohol",
+    "sacia": 1
+  },
+  "plato_de_comida_salteada_1583": {
+    "id": "plato_de_comida_salteada_1583",
+    "nombre": "Plato de comida salteada",
+    "icono": "🍝",
+    "tipo": "Alimento",
+    "acumulable": true,
+    "desc": "Hecho de variedad de alimentos (otorga buffs +5 y +5)",
+    "subtipo": "Otro",
+    "sacia": 2
   }
 }
