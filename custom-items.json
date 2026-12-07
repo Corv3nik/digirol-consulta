@@ -165,5 +165,14 @@
     "acumulable": true,
     "desc": "Tejido para pintar o dibujar",
     "subtipo": "Otro"
+  },
+  "engranaje_de_maquinaria_8969": {
+    "id": "engranaje_de_maquinaria_8969",
+    "nombre": "Engranaje de maquinaria",
+    "icono": "⚙️",
+    "tipo": "Herramienta",
+    "acumulable": true,
+    "desc": "Engranaje de maquinaria (objeto de misión)",
+    "subtipo": "Otro"
   }
 }
