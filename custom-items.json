@@ -174,5 +174,28 @@
     "acumulable": true,
     "desc": "Engranaje de maquinaria (objeto de misión)",
     "subtipo": "Otro"
+  },
+  "carta_witchmon": {
+    "id": "carta_witchmon",
+    "nombre": "Carta: Witchmon",
+    "icono": "🎴",
+    "tipo": "Carta",
+    "acumulable": true,
+    "desc": "Carta coleccionable oficial de Witchmon.",
+    "digimon": "Witchmon",
+    "rareza": "Rara",
+    "rarezaKey": "rare",
+    "rarezaColor": "#60a5fa",
+    "rarezaBorder": "#3b82f6",
+    "imagen": "https://digi-api.com/images/digimon/w/Witchmon.png"
+  },
+  "perla_valiosa_7290": {
+    "id": "perla_valiosa_7290",
+    "nombre": "Perla valiosa",
+    "icono": "🫧",
+    "tipo": "General",
+    "acumulable": true,
+    "desc": "Objeto valioso para la venta",
+    "subtipo": "Otro"
   }
 }
