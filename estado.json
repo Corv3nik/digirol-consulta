@@ -2,7 +2,7 @@
   "ok": true,
   "saveName": "Viernes",
   "day": 59,
-  "exportedAt": "2026-12-14T00:19:03.020Z",
+  "exportedAt": "2026-12-14T00:20:05.760Z",
   "mapFile": "Viernes.png",
   "lanBaseUrl": "http://192.168.0.17:3000",
   "lanBaseUrls": [
@@ -14,25 +14,25 @@
       "name": "Martes",
       "day": 55,
       "playerCount": 4,
-      "exportedAt": "2026-12-14T00:19:03.020Z"
+      "exportedAt": "2026-12-14T00:20:05.760Z"
     },
     {
       "name": "Prueba",
       "day": 73,
       "playerCount": 1,
-      "exportedAt": "2026-12-14T00:19:03.020Z"
+      "exportedAt": "2026-12-14T00:20:05.760Z"
     },
     {
       "name": "Sabados",
       "day": 47,
       "playerCount": 4,
-      "exportedAt": "2026-12-14T00:19:03.020Z"
+      "exportedAt": "2026-12-14T00:20:05.760Z"
     },
     {
       "name": "Viernes",
       "day": 59,
       "playerCount": 4,
-      "exportedAt": "2026-12-14T00:19:03.020Z"
+      "exportedAt": "2026-12-14T00:20:05.760Z"
     }
   ]
 }
