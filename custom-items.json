@@ -197,5 +197,28 @@
     "acumulable": true,
     "desc": "Objeto valioso para la venta",
     "subtipo": "Otro"
+  },
+  "carta_gekomon": {
+    "id": "carta_gekomon",
+    "nombre": "Carta: Gekomon",
+    "icono": "🎴",
+    "tipo": "Carta",
+    "acumulable": true,
+    "desc": "Objeto personalizado creado en partida.",
+    "digimon": "Gekomon",
+    "rareza": "Rara",
+    "rarezaKey": "rare",
+    "rarezaColor": "#60a5fa",
+    "rarezaBorder": "#3b82f6",
+    "imagen": "https://digi-api.com/images/digimon/w/Gekomon.png"
+  },
+  "pintura_de_tonosama_gekomon_7129": {
+    "id": "pintura_de_tonosama_gekomon_7129",
+    "nombre": "Pintura de Tonosama Gekomon",
+    "icono": "🖼️",
+    "tipo": "General",
+    "acumulable": true,
+    "desc": "Pintura de Tonosama Gekomon y su banda.",
+    "subtipo": "Otro"
   }
 }
