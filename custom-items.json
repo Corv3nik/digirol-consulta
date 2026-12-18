@@ -220,5 +220,23 @@
     "acumulable": true,
     "desc": "Pintura de Tonosama Gekomon y su banda.",
     "subtipo": "Otro"
+  },
+  "robot_juguete_7492": {
+    "id": "robot_juguete_7492",
+    "nombre": "Robot Juguete",
+    "icono": "🤖",
+    "tipo": "General",
+    "acumulable": true,
+    "desc": "Robot juguete inalambrico (Requiere 80 de INT min.)",
+    "subtipo": "Otro"
+  },
+  "bota_vieja_6852": {
+    "id": "bota_vieja_6852",
+    "nombre": "Bota vieja",
+    "icono": "🥾",
+    "tipo": "General",
+    "acumulable": true,
+    "desc": "Bota vieja, ninguna utilidad práctica.",
+    "subtipo": "Otro"
   }
 }
