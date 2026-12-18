@@ -238,5 +238,24 @@
     "acumulable": true,
     "desc": "Bota vieja, ninguna utilidad práctica.",
     "subtipo": "Otro"
+  },
+  "anca_de_rana_0748": {
+    "id": "anca_de_rana_0748",
+    "nombre": "Anca de rana",
+    "icono": "🐸",
+    "tipo": "Material",
+    "acumulable": true,
+    "desc": "Ingrediente para recetas de cocina.",
+    "subtipo": "Otro"
+  },
+  "plato_de_ambrosia_3696": {
+    "id": "plato_de_ambrosia_3696",
+    "nombre": "Plato de Ambrosia",
+    "icono": "🍽️",
+    "tipo": "Alimento",
+    "acumulable": true,
+    "desc": "Sacia la comida por completo y otorga buff +5",
+    "subtipo": "Otro",
+    "sacia": 5
   }
 }
