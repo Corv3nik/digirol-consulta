@@ -257,5 +257,33 @@
     "desc": "Sacia la comida por completo y otorga buff +5",
     "subtipo": "Otro",
     "sacia": 5
+  },
+  "carta_tonosama_gekomon": {
+    "id": "carta_tonosama_gekomon",
+    "nombre": "Carta: Tonosama Gekomon",
+    "icono": "🎴",
+    "tipo": "Carta",
+    "acumulable": true,
+    "desc": "Objeto personalizado creado en partida.",
+    "digimon": "Tonosama Gekomon",
+    "rareza": "Legendaria",
+    "rarezaKey": "legendary",
+    "rarezaColor": "#facc15",
+    "rarezaBorder": "#eab308",
+    "imagen": "https://digi-api.com/images/digimon/w/Tonosama_Gekomon.png"
+  },
+  "carta_holy_angemon": {
+    "id": "carta_holy_angemon",
+    "nombre": "Carta: Holy Angemon",
+    "icono": "🎴",
+    "tipo": "Carta",
+    "acumulable": true,
+    "desc": "Objeto personalizado creado en partida.",
+    "digimon": "Holy Angemon",
+    "rareza": "Épica",
+    "rarezaKey": "epic",
+    "rarezaColor": "#c084fc",
+    "rarezaBorder": "#a855f7",
+    "imagen": "https://digi-api.com/images/digimon/w/Holy_Angemon.png"
   }
 }
